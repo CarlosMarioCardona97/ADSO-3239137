@@ -8,8 +8,8 @@ use App\Domain\ValueObject\Quantity;
 use DateTimeImmutable;
 
 /**
- * Expediente del archivo. Defiende RN-1: unidades disponibles entre 0 y el total, siempre.
- * `version` es el testigo de concurrencia optimista (ADR-002).
+ * Archive dossier. Protects RN-1: available units always between 0 and the total.
+ * `version` is the optimistic concurrency token (ADR-002).
  */
 final class Dossier
 {
@@ -27,7 +27,7 @@ final class Dossier
         private ?DateTimeImmutable $deletedAt,
     ) {}
 
-    /** CA-03.1: las disponibles arrancan iguales al total. */
+    /** CA-03.1: available units start equal to the total. */
     public static function register(
         string $id,
         string $title,
@@ -52,7 +52,7 @@ final class Dossier
         );
     }
 
-    /** Reconstruye un expediente desde la persistencia. */
+    /** Rebuilds a dossier from persistence. */
     public static function restore(
         string $id,
         string $title,
@@ -72,7 +72,7 @@ final class Dossier
         );
     }
 
-    /** Entrega una unidad (CA-06.3). Sin unidades: 409 DOSSIER_NOT_AVAILABLE. */
+    /** Hands out one unit (CA-06.3). With no units left: 409 DOSSIER_NOT_AVAILABLE. */
     public function withdraw(): void
     {
         if ($this->availableUnits < 1) {
@@ -81,7 +81,7 @@ final class Dossier
         $this->availableUnits--;
     }
 
-    /** Recibe una unidad devuelta (CA-07.1). Nunca supera el total (CA-07.3). */
+    /** Receives a returned unit (CA-07.1). Never goes above the total (CA-07.3). */
     public function restock(): void
     {
         if ($this->availableUnits >= $this->totalUnits) {
@@ -90,7 +90,7 @@ final class Dossier
         $this->availableUnits++;
     }
 
-    /** PUT /dossiers/{id}. Cambiar el total ajusta las disponibles en la misma diferencia y nunca deja < 0 (CA-03.3). */
+    /** PUT /dossiers/{id}. Changing the total shifts available units by the same difference and never below 0 (CA-03.3). */
     public function update(string $title, string $producingOffice, string $categoryId, string $categoryName, Quantity $totalUnits): void
     {
         $newAvailable = $this->availableUnits + ($totalUnits->value - $this->totalUnits);
@@ -105,13 +105,13 @@ final class Dossier
         $this->availableUnits = $newAvailable;
     }
 
-    /** Baja lógica (CA-03.5, ADR-003). Que no tenga préstamos abiertos lo comprueba el caso de uso. */
+    /** Soft delete (CA-03.5, ADR-003). The use case checks that it has no open loans. */
     public function retire(DateTimeImmutable $at): void
     {
         $this->deletedAt = $at;
     }
 
-    /** CA-03.4: sin carátula es null, nunca cadena vacía. */
+    /** CA-03.4: without a cover it is null, never an empty string. */
     public function setCoverKey(?string $coverKey): void
     {
         if ($coverKey === '') {

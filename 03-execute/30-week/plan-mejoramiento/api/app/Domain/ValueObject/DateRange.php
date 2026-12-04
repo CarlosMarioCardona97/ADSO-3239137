@@ -6,7 +6,7 @@ use App\Domain\Exception\BusinessRuleViolation;
 use DateTimeImmutable;
 use DateTimeZone;
 
-/** Rango de fechas inclusivo en UTC (CA-10.2): el fin no puede ser anterior al inicio. */
+/** Inclusive date range in UTC (CA-10.2): the end cannot be before the start. */
 final class DateRange
 {
     private function __construct(
@@ -36,7 +36,7 @@ final class DateRange
         return new self($start, $end);
     }
 
-    /** Primer instante después del rango: el fin es inclusivo, se compara con "< toExclusive". */
+    /** First instant after the range: the end is inclusive, so compare with "< toExclusive". */
     public function toExclusive(): DateTimeImmutable
     {
         return $this->to->modify('+1 day');

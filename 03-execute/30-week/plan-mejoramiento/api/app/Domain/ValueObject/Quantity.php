@@ -4,7 +4,7 @@ namespace App\Domain\ValueObject;
 
 use App\Domain\Exception\BusinessRuleViolation;
 
-/** Cantidad entera mayor que cero (total de unidades, CA-03.3). */
+/** Whole number greater than zero (total units, CA-03.3). */
 final class Quantity
 {
     private function __construct(public readonly int $value) {}

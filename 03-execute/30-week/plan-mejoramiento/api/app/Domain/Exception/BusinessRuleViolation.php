@@ -5,8 +5,8 @@ namespace App\Domain\Exception;
 use RuntimeException;
 
 /**
- * Regla de negocio rota. Lleva el código del contrato (docs/api-contract.md §2) y un mensaje en español.
- * El dominio no sabe de HTTP: el adaptador HTTP traduce el código a un estado (artículo I).
+ * Broken business rule. Carries the contract code (docs/api-contract.md §2) and a user message in Spanish.
+ * The domain knows nothing about HTTP: the HTTP adapter maps the code to a status (article I).
  */
 final class BusinessRuleViolation extends RuntimeException
 {

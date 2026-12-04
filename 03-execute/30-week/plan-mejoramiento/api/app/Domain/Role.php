@@ -2,7 +2,7 @@
 
 namespace App\Domain;
 
-/** Roles de los operadores internos. El funcionario no es usuario: no tiene rol. */
+/** Roles of internal operators. The official is not a user: it has no role. */
 enum Role: string
 {
     case Admin = 'admin';

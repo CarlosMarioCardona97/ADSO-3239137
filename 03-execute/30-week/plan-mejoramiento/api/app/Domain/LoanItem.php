@@ -6,8 +6,8 @@ use App\Domain\Exception\BusinessRuleViolation;
 use DateTimeImmutable;
 
 /**
- * Línea de préstamo: un expediente dentro de un préstamo. Guarda CONGELADOS el título, el radicado y la
- * categoría del instante del préstamo (RN-4, artículo VIII). Lo único que cambia es `returnedAt`.
+ * Loan item: one dossier inside a loan. Keeps FROZEN the title, filing number and category
+ * from the moment of the loan (RN-4, article VIII). Only `returnedAt` changes.
  */
 final class LoanItem
 {
@@ -21,7 +21,7 @@ final class LoanItem
         private ?DateTimeImmutable $returnedAt = null,
     ) {}
 
-    /** CA-07.2: devolver una línea ya devuelta es 409 y nunca suma dos veces. */
+    /** CA-07.2: returning an already returned item is 409 and never adds twice. */
     public function markReturned(DateTimeImmutable $at): void
     {
         if ($this->returnedAt !== null) {
@@ -45,7 +45,7 @@ final class LoanItem
         return $this->returnedAt === null && $this->dueAt < $now;
     }
 
-    /** Días de retraso (HU-09): cuenta cada día empezado después del vencimiento. 0 si no está vencida. */
+    /** Days late (HU-09): counts every started day after the due date. 0 when not overdue. */
     public function daysLate(DateTimeImmutable $now): int
     {
         if (! $this->isOverdue($now)) {

@@ -4,7 +4,7 @@ namespace App\Domain\ValueObject;
 
 use App\Domain\Exception\BusinessRuleViolation;
 
-/** Número de radicado con formato AAAA-NNNNNN (CA-03.2). */
+/** Filing number with the format AAAA-NNNNNN (CA-03.2). */
 final class FilingNumber
 {
     private function __construct(public readonly string $value) {}

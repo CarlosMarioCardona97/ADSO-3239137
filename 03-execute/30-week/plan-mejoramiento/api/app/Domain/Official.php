@@ -4,7 +4,7 @@ namespace App\Domain;
 
 use App\Domain\Exception\BusinessRuleViolation;
 
-/** Funcionario de la alcaldía que pide expedientes. No inicia sesión y no se elimina (CA-05.3). */
+/** City hall official who borrows dossiers. Does not log in and is never deleted (CA-05.3). */
 final class Official
 {
     private function __construct(
@@ -33,8 +33,8 @@ final class Official
     }
 
     /**
-     * RN-2 y RN-3: ¿puede el funcionario recibir `$requested` expedientes más?
-     * El caso de uso trae del repositorio cuántos tiene sin devolver y si tiene vencidos.
+     * RN-2 and RN-3: can the official receive `$requested` more dossiers?
+     * The use case brings from the repository how many are unreturned and whether any is overdue.
      */
     public static function assertCanBorrow(int $openItems, bool $hasOverdue, int $requested): void
     {

@@ -2,7 +2,7 @@
 
 namespace App\Domain;
 
-/** Estado CALCULADO de un préstamo (artículo VII): nunca se guarda en la base. */
+/** COMPUTED loan status (article VII): it is never stored in the database. */
 enum LoanStatus: string
 {
     case Open = 'open';

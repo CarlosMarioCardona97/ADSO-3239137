@@ -6,8 +6,8 @@ use App\Domain\Exception\BusinessRuleViolation;
 use DateTimeImmutable;
 
 /**
- * Préstamo: hecho consumado, inmutable salvo la devolución de sus líneas (CA-06.7).
- * Defiende: de 1 a 3 líneas, sin expediente repetido y vencimiento a 5 días (RN-2).
+ * Loan: a completed fact, immutable except for returning its items (CA-06.7).
+ * Protects: 1 to 3 items, no repeated dossier and a 5-day due date (RN-2).
  */
 final class Loan
 {
@@ -36,8 +36,8 @@ final class Loan
     }
 
     /**
-     * Agrega una línea. Descontar la unidad y crear la línea son UNA operación (architecture.md §3):
-     * primero Dossier::withdraw(), que falla si no hay unidades; luego se congela la línea (CA-06.6).
+     * Adds an item. Taking the unit and creating the item are ONE operation (architecture.md §3):
+     * first Dossier::withdraw(), which fails when no units are left; then the item is frozen (CA-06.6).
      */
     public function addItem(string $itemId, Dossier $dossier): LoanItem
     {
@@ -68,7 +68,7 @@ final class Loan
         return $item;
     }
 
-    /** Devuelve UNA línea (CA-07.1) y suma la unidad al expediente una sola vez (CA-07.2). */
+    /** Returns ONE item (CA-07.1) and adds the unit back to the dossier only once (CA-07.2). */
     public function returnItem(string $itemId, Dossier $dossier, DateTimeImmutable $at): LoanItem
     {
         $item = $this->item($itemId);
@@ -97,7 +97,7 @@ final class Loan
         return $this->items;
     }
 
-    /** CA-08.1 y CA-08.3: el estado se calcula con las líneas y el instante actual; no se almacena. */
+    /** CA-08.1 and CA-08.3: the status is computed from the items and the current instant; it is not stored. */
     public function status(DateTimeImmutable $now): LoanStatus
     {
         $pending = array_filter($this->items, fn (LoanItem $item) => ! $item->isReturned());
