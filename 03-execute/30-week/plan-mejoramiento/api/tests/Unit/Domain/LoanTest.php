@@ -8,7 +8,7 @@ use App\Domain\Official;
 use App\Domain\ValueObject\FilingNumber;
 use App\Domain\ValueObject\Quantity;
 
-// T-05 · Loan: estado calculado, vencimiento a 5 días, máximo 3 líneas, sin repetidos, valores congelados.
+// T-05 · Loan: computed status, 5-day due date, at most 3 items, no repeats, frozen values.
 
 function dossierFor(string $id, string $filing, int $units = 2): Dossier
 {
@@ -30,7 +30,7 @@ it('vence a los 5 días y congela título, radicado y categoría (CA-06.6)', fun
         ->and($item->categoryName)->toBe('Jurídico')
         ->and($dossier->availableUnits())->toBe(1);
 
-    // El catálogo cambia después; la línea no (RN-4).
+    // The catalog changes later; the item does not (RN-4).
     $dossier->update('Título nuevo', 'Otra oficina', 'c2', 'Actas', Quantity::of(2));
     expect($item->dossierTitle)->toBe('Expediente d-1')->and($item->categoryName)->toBe('Jurídico');
 });

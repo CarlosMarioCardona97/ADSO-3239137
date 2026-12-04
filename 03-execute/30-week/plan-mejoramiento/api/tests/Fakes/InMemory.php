@@ -1,10 +1,10 @@
 <?php
 
 /*
-| Implementaciones EN MEMORIA de los puertos de persistencia, para probar los casos de uso sin base de
-| datos (plan §3, artículo II). Todas comparten un InMemoryStore. Guardan copias clonadas para comportarse
-| como un almacén real: lo que un caso de uso cambia en un objeto no se ve aquí hasta que lo guarda.
-| Se cargan desde tests/Pest.php.
+| IN-MEMORY implementations of the persistence ports, to test the use cases without a database
+| (plan §3, article II). They all share one InMemoryStore. They keep cloned copies to behave like a real
+| store: what a use case changes on an object is not visible here until it saves it.
+| Loaded from tests/Pest.php.
 */
 
 namespace Tests\Fakes;

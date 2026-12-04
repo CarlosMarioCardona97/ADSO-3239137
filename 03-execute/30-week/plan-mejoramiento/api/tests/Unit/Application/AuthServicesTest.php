@@ -9,7 +9,7 @@ use Tests\Fakes\FakeTokens;
 use Tests\Fakes\InMemoryStore;
 use Tests\Fakes\InMemoryUsers;
 
-// T-07 · HU-01 y HU-02 contra fakes.
+// T-07 · HU-01 and HU-02 against fakes.
 
 beforeEach(function () {
     $this->store = new InMemoryStore;

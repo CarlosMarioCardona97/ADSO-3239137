@@ -1,7 +1,7 @@
 <?php
 
-// T-19 · Pruebas de arquitectura: verifican los artículos I, II y III de la constitución.
-// Si alguien agrega una dependencia prohibida, esta prueba falla.
+// T-19 · Architecture tests: they verify articles I, II and III of the constitution.
+// If someone adds a forbidden dependency, this test fails.
 
 arch('artículo I: el dominio no depende de Laravel ni de las otras capas')
     ->expect('App\Domain')

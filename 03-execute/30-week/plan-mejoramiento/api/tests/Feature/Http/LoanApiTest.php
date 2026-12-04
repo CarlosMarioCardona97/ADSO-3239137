@@ -2,7 +2,7 @@
 
 use Illuminate\Support\Facades\DB;
 
-// T-16 · HU-05 a HU-09 por HTTP: funcionarios, prestar, devolver, listar y vencidos.
+// T-16 · HU-05 to HU-09 over HTTP: officials, lend, return, list and overdue.
 
 beforeEach(function () {
     $this->archivist = headersFor('archivist');
@@ -58,7 +58,7 @@ it('bloquea al funcionario con vencidos y los lista con días de retraso (CA-06.
     $second = createDossier($this->admin, '2025-000421');
     $loan = lendVia($this->archivist, $this->official['id'], [$first['id']])->json();
 
-    // Se simula que pasaron 7 días moviendo las fechas del préstamo en la base.
+    // Simulates that 7 days passed by moving the loan dates in the database.
     DB::table('loan')->where('id', $loan['id'])->update(['loaned_at' => now('UTC')->subDays(7)]);
     DB::table('loan_item')->where('loan_id', $loan['id'])->update(['due_at' => now('UTC')->subDays(2)]);
 

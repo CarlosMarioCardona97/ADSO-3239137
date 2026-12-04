@@ -5,7 +5,7 @@ namespace Tests\Fakes;
 use App\Application\Port\IdGenerator;
 use App\Application\Port\PasswordHasher;
 
-/** Fakes de identificadores y hash: deterministas y sin criptografía. */
+/** Id and hash fakes: deterministic and without cryptography. */
 final class FakeSecurity implements IdGenerator, PasswordHasher
 {
     private int $sequence = 0;

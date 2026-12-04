@@ -17,7 +17,7 @@ use Tests\Fakes\InMemoryLoans;
 use Tests\Fakes\InMemoryOfficials;
 use Tests\Fakes\InMemoryStore;
 
-// T-10 · HU-07 (devolver) y HU-09 (vencidos) contra fakes.
+// T-10 · HU-07 (return) and HU-09 (overdue) against fakes.
 
 beforeEach(function () {
     $this->store = new InMemoryStore;

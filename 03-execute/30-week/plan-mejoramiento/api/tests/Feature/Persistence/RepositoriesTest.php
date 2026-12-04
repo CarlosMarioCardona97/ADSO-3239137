@@ -11,7 +11,7 @@ use App\Domain\ValueObject\Quantity;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 
-// T-12 · Repositorios de expediente, funcionario y usuario contra PostgreSQL real.
+// T-12 · Dossier, official and user repositories against a real PostgreSQL.
 
 function newDossier(string $filing, string $title = 'Acta de concejo 12'): Dossier
 {

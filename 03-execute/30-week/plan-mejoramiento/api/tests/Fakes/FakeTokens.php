@@ -5,7 +5,7 @@ namespace Tests\Fakes;
 use App\Application\Port\TokenIssuer;
 use App\Domain\User;
 
-/** Fake del emisor de tokens: el token es legible y no se firma. */
+/** Token issuer fake: the token is readable and not signed. */
 final class FakeTokens implements TokenIssuer
 {
     public function issue(User $user): string

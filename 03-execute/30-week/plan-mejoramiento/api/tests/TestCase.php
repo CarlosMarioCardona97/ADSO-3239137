@@ -8,8 +8,8 @@ use RuntimeException;
 abstract class TestCase extends BaseTestCase
 {
     /**
-     * Protección: las pruebas de característica borran y recrean el esquema (RefreshDatabase).
-     * Si la conexión no apunta a una base terminada en "_test", se detienen antes de tocar nada.
+     * Safety: feature tests drop and recreate the schema (RefreshDatabase).
+     * If the connection does not point to a database ending in "_test", they stop before touching anything.
      */
     protected function setUp(): void
     {

@@ -3,9 +3,9 @@
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
 
-// T-15 · CA-03.4: carátula JPG/PNG de máximo 2 MB, clave opaca, null sin carátula, tipo validado por contenido.
+// T-15 · CA-03.4: JPG/PNG cover up to 2 MB, opaque key, null without cover, type validated by content.
 
-/** PNG válido de 1x1 relleno hasta el tamaño pedido (los bytes de más no cambian el tipo detectado). */
+/** Valid 1x1 PNG padded to the requested size (the extra bytes do not change the detected type). */
 function pngOfSize(int $bytes): UploadedFile
 {
     $png = base64_decode('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==');

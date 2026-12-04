@@ -7,7 +7,7 @@ use App\Domain\Loan;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 
-// T-13 · RNF-2 · Dos archivistas entregan la ÚLTIMA unidad a la vez: uno gana y el otro recibe 409 (ADR-002).
+// T-13 · RNF-2 · Two archivists hand out the LAST unit at the same time: one wins and the other gets 409 (ADR-002).
 
 it('deja pasar solo un préstamo cuando dos operadores leen la misma última unidad', function () {
     $admin = headersFor('admin');
@@ -20,7 +20,7 @@ it('deja pasar solo un préstamo cuando dos operadores leen la misma última uni
     $loans = app(LoanRepository::class);
     $now = new DateTimeImmutable('now', new DateTimeZone('UTC'));
 
-    // Los dos operadores LEEN el expediente antes de que cualquiera guarde: ambos ven 1 unidad, versión 1.
+    // Both operators READ the dossier before anyone saves: both see 1 unit, version 1.
     $readByA = $dossiers->findActive($dossier['id']);
     $readByB = $dossiers->findActive($dossier['id']);
 
@@ -29,10 +29,10 @@ it('deja pasar solo un préstamo cuando dos operadores leen la misma última uni
     $loanB = Loan::open((string) Str::uuid(), $second['id'], $userId, $now);
     $loanB->addItem((string) Str::uuid(), $readByB);
 
-    $loans->addWithDossiers($loanA, [$readByA]);                 // gana A
+    $loans->addWithDossiers($loanA, [$readByA]);                 // A wins
 
     try {
-        $loans->addWithDossiers($loanB, [$readByB]);             // B llega tarde: versión vieja
+        $loans->addWithDossiers($loanB, [$readByB]);             // B arrives late: stale version
         $this->fail('El segundo préstamo debía rechazarse');
     } catch (BusinessRuleViolation $e) {
         expect($e->errorCode)->toBe('DOSSIER_NOT_AVAILABLE');

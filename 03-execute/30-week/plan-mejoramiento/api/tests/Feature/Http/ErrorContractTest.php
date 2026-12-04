@@ -1,6 +1,6 @@
 <?php
 
-// T-16 · RNF-4: todo error HTTP usa el mismo cuerpo { code, message, details } y nunca filtra detalles internos.
+// T-16 · RNF-4: every HTTP error uses the same body { code, message, details } and never leaks internals.
 
 dataset('error cases', [
     'sin token' => fn () => [test()->getJson('/api/v1/dossiers'), 401],

@@ -5,7 +5,7 @@ use App\Domain\Exception\BusinessRuleViolation;
 use App\Domain\ValueObject\FilingNumber;
 use App\Domain\ValueObject\Quantity;
 
-// T-04 · Dossier: las unidades disponibles nunca bajan de 0 ni superan el total (RN-1).
+// T-04 · Dossier: available units never go below 0 or above the total (RN-1).
 
 function makeDossier(int $units = 2): Dossier
 {
@@ -43,7 +43,7 @@ it('nunca supera el total al recibir devoluciones (CA-07.3)', function () {
 
 it('ajusta las disponibles en la misma diferencia al cambiar el total (CA-03.3)', function () {
     $dossier = makeDossier(3);
-    $dossier->withdraw();                 // 2 disponibles de 3
+    $dossier->withdraw();                 // 2 available out of 3
     $dossier->update('Nuevo asunto', 'Secretaría de Hacienda', 'cat-2', 'Predial', Quantity::of(5));
     expect($dossier->availableUnits())->toBe(4)->and($dossier->title())->toBe('Nuevo asunto');
 });
@@ -51,7 +51,7 @@ it('ajusta las disponibles en la misma diferencia al cambiar el total (CA-03.3)'
 it('no deja disponibles negativas al bajar el total (CA-03.3)', function () {
     $dossier = makeDossier(2);
     $dossier->withdraw();
-    $dossier->withdraw();                 // 0 disponibles, 2 prestadas
+    $dossier->withdraw();                 // 0 available, 2 on loan
     try {
         $dossier->update('Asunto', 'Oficina', 'cat-1', 'Contratos', Quantity::of(1));
         $this->fail('Debía lanzar UNITS_BELOW_LOANED');

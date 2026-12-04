@@ -5,7 +5,7 @@ use App\Domain\ValueObject\DateRange;
 use App\Domain\ValueObject\FilingNumber;
 use App\Domain\ValueObject\Quantity;
 
-// T-03 · Objetos de valor: radicado AAAA-NNNNNN, cantidad > 0, fin >= inicio.
+// T-03 · Value objects: filing number AAAA-NNNNNN, quantity > 0, end >= start.
 
 it('acepta un radicado con formato AAAA-NNNNNN y lo recorta', function () {
     expect(FilingNumber::fromString(' 2024-000153 ')->value)->toBe('2024-000153');

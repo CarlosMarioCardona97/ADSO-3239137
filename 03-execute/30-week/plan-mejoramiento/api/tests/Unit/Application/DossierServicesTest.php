@@ -13,7 +13,7 @@ use Tests\Fakes\InMemoryCovers;
 use Tests\Fakes\InMemoryDossiers;
 use Tests\Fakes\InMemoryStore;
 
-// T-08 · HU-03 y HU-04 contra fakes.
+// T-08 · HU-03 and HU-04 against fakes.
 
 const CONTRACTS = '11111111-1111-4111-8111-111111111111';
 const PROPERTY = '33333333-3333-4333-8333-333333333333';

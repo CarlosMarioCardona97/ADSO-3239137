@@ -1,6 +1,6 @@
 <?php
 
-// T-16 · HU-03 y HU-04 por HTTP: crear, buscar, editar y dar de baja expedientes.
+// T-16 · HU-03 and HU-04 over HTTP: create, search, edit and retire dossiers.
 
 beforeEach(function () {
     $this->admin = headersFor('admin');
@@ -62,7 +62,7 @@ it('da de baja lógica: 409 con préstamos abiertos, luego 204 y 404 (CA-03.5, C
     $this->deleteJson("/api/v1/dossiers/{$dossier['id']}", [], $this->admin)->assertNoContent();
     $this->getJson("/api/v1/dossiers/{$dossier['id']}", $this->admin)->assertNotFound()->assertJsonPath('code', 'NOT_FOUND');
 
-    // Sigue en el préstamo pasado (RN-5).
+    // It is still in the past loan (RN-5).
     $this->getJson("/api/v1/loans/{$loan['id']}", $this->admin)->assertOk()->assertJsonPath('items.0.filing_number', '2025-000320');
 });
 

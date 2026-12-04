@@ -5,7 +5,7 @@ use App\Domain\Official;
 use App\Domain\Role;
 use App\Domain\User;
 
-// T-06 · User y Official: normalización del nombre y rol válido.
+// T-06 · User and Official: name normalization and valid role.
 
 it('guarda el nombre de usuario en minúsculas y recortado (CA-02.2)', function () {
     $user = User::createArchivist('u-1', ' Ana ', 'hash', 'archivist');

@@ -13,7 +13,7 @@ use Tests\Fakes\InMemoryLoans;
 use Tests\Fakes\InMemoryOfficials;
 use Tests\Fakes\InMemoryStore;
 
-// T-09 · HU-06 completa contra fakes: límites, vencidos y sin unidades.
+// T-09 · Full HU-06 against fakes: limits, overdue and no units left.
 
 function seedDossier(InMemoryStore $store, string $id, string $filing, int $units = 1): void
 {

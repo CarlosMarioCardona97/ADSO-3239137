@@ -1,6 +1,6 @@
 <?php
 
-// T-16 · HU-10 por HTTP y ADR-004: el reporte usa los valores congelados y no cambia al renombrar.
+// T-16 · HU-10 over HTTP and ADR-004: the report uses frozen values and does not change after a rename.
 
 beforeEach(function () {
     $this->admin = headersFor('admin');

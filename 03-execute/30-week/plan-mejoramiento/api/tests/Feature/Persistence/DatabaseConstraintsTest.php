@@ -4,8 +4,8 @@ use Illuminate\Database\QueryException;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 
-// T-18 · Las invariantes que el motor puede imponer, las impone (artículo VI): un INSERT directo que
-// las viole falla aunque no pase por el dominio.
+// T-18 · Invariants the database can enforce, it enforces (article VI): a direct INSERT that
+// breaks them fails even without going through the domain.
 
 it('rechaza un expediente con total de unidades 0 (ck_dossier_total_positive)', function () {
     expect(fn () => DB::table('dossier')->insert([

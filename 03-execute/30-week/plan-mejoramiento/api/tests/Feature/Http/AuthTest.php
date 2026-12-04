@@ -5,12 +5,12 @@ use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 
-// T-14 · HU-01, HU-02 y RNF-3 por HTTP: token de 8 horas, 401/403 y la clave nunca sale ni se registra.
+// T-14 · HU-01, HU-02 and RNF-3 over HTTP: 8-hour token, 401/403 and the password never leaks or gets logged.
 
 it('crea el admin inicial desde el entorno y permite iniciar sesión (T-17)', function () {
-    // ADMIN_USERNAME=Admin y ADMIN_PASSWORD=Admin-de-pruebas-1 vienen de phpunit.xml.
+    // ADMIN_USERNAME=Admin and ADMIN_PASSWORD=Admin-de-pruebas-1 come from phpunit.xml.
     expect(Artisan::call('archive:bootstrap-admin'))->toBe(0)
-        ->and(Artisan::call('archive:bootstrap-admin'))->toBe(0);   // la segunda vez no duplica
+        ->and(Artisan::call('archive:bootstrap-admin'))->toBe(0);   // the second run does not duplicate
 
     $this->postJson('/api/v1/auth/login', ['username' => 'admin', 'password' => 'Admin-de-pruebas-1'])
         ->assertOk()

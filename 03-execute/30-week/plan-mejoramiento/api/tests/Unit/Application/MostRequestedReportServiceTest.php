@@ -15,7 +15,7 @@ use Tests\Fakes\InMemoryLoans;
 use Tests\Fakes\InMemoryOfficials;
 use Tests\Fakes\InMemoryStore;
 
-// T-11 · HU-10: reporte de más solicitados sobre valores congelados (ADR-004).
+// T-11 · HU-10: most requested report over frozen values (ADR-004).
 
 beforeEach(function () {
     $this->store = new InMemoryStore;
