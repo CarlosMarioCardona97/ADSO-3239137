@@ -1,8 +1,8 @@
 <?php
 
 /**
- * RNF-1 · La búsqueda responde en menos de 300 ms con 5 000 expedientes.
- * Completa el catálogo por la API hasta 5 000 y mide 50 búsquedas. Reporta la mediana y el percentil 95.
+ * RNF-1 · Search answers in less than 300 ms with 5,000 dossiers.
+ * Fills the catalog through the API up to 5,000 and times 50 searches. Reports the median and the 95th percentile.
  */
 
 require __DIR__.'/ApiClient.php';

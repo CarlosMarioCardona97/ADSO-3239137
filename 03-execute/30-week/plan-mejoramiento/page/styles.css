@@ -1,4 +1,4 @@
-/* Archive — sitio público. Sin frameworks: se abre sin la API ni conexión a internet (T-23). */
+/* Archive — public site. No frameworks: it opens without the API or an internet connection (T-23). */
 
 :root {
   --ink: #1f2a37;
@@ -34,7 +34,7 @@ img { max-width: 100%; }
   position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
 }
 
-/* Encabezado */
+/* Header */
 .site-header {
   position: sticky; top: 0; z-index: 10;
   background: rgba(251, 248, 242, 0.95);
@@ -46,7 +46,7 @@ nav { display: flex; gap: 18px; flex-wrap: wrap; }
 nav a { color: var(--muted); text-decoration: none; font-size: 0.95rem; }
 nav a:hover, nav a:focus-visible { color: var(--accent); }
 
-/* Portada */
+/* Hero */
 .hero { padding-block: 64px 48px; }
 .hero-grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: 48px; align-items: center; }
 .eyebrow { color: var(--accent); font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.8rem; margin: 0 0 8px; }
@@ -58,7 +58,7 @@ h1 { font-size: clamp(1.9rem, 4.5vw, 3rem); line-height: 1.15; margin: 0 0 16px;
 }
 .button:hover, .button:focus-visible { background: var(--accent-dark); }
 
-/* Tarjetas */
+/* Cards */
 .card {
   background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
   padding: 22px; box-shadow: var(--shadow);
@@ -78,7 +78,7 @@ h1 { font-size: clamp(1.9rem, 4.5vw, 3rem); line-height: 1.15; margin: 0 0 16px;
   font-size: 0.8rem; font-weight: 700; padding: 4px 10px; border-radius: 999px;
 }
 
-/* Secciones */
+/* Sections */
 .section { padding-block: 56px; }
 .section.alt { background: var(--accent-soft); }
 h2 { font-size: clamp(1.5rem, 3vw, 2rem); margin: 0 0 24px; }
@@ -107,14 +107,14 @@ h2 { font-size: clamp(1.5rem, 3vw, 2rem); margin: 0 0 24px; }
 
 .site-footer { padding-block: 28px; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.9rem; }
 
-/* Tableta */
+/* Tablet */
 @media (max-width: 900px) {
   .hero-grid, .two-cols { grid-template-columns: 1fr; }
   .grid { grid-template-columns: repeat(2, 1fr); }
   .rules, .steps { grid-template-columns: repeat(2, 1fr); }
 }
 
-/* Celular */
+/* Phone */
 @media (max-width: 560px) {
   .hero { padding-block: 36px 24px; }
   nav { gap: 12px; }

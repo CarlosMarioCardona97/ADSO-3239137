@@ -1,4 +1,4 @@
-# Archive: levanta PostgreSQL vacío, la API y el sitio público con un solo comando (RNF-5, T-20).
+# Archive: starts an empty PostgreSQL, the API, the frontend and the public site with a single command (RNF-5, T-20).
 #   docker compose --env-file .env up --build
 name: archive
 
@@ -50,7 +50,7 @@ services:
     ports:
       - "8088:80"
 
-  # Solo con --profile seed: misma API y misma base, con el reloj 6 días atrás (plan D-15).
+  # Only with --profile seed: same API and same database, with the clock 6 days back (plan D-15).
   api-past:
     profiles: [seed]
     build: ../api
@@ -65,7 +65,7 @@ services:
       api:
         condition: service_started
 
-  # Herramientas de ../tool: sembrador, prueba concurrente y prueba de carga.
+  # Tools from ../tool: seeder, concurrency test and load test.
   tool:
     profiles: [seed]
     build: ../api

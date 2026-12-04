@@ -1,8 +1,8 @@
 <?php
 
 /**
- * RNF-2 · Prueba concurrente real: en cada ronda, dos peticiones SIMULTÁNEAS piden la última unidad
- * del mismo expediente. Exactamente una debe recibir 201 y la otra 409.
+ * RNF-2 · Real concurrency test: in each round, two SIMULTANEOUS requests ask for the last unit
+ * of the same dossier. Exactly one must get 201 and the other 409.
  */
 
 require __DIR__.'/ApiClient.php';

@@ -1,13 +1,13 @@
 <?php
 
-/** Cliente HTTP mínimo de la API de Archive. Las herramientas solo hablan por la API, nunca por SQL (T-21). */
+/** Minimal HTTP client for the Archive API. The tools only talk through the API, never through SQL (T-21). */
 final class ApiClient
 {
     private ?string $token = null;
 
     public function __construct(private readonly string $baseUrl) {}
 
-    /** Espera a que la API responda e inicia sesión; las migraciones pueden estar corriendo todavía. */
+    /** Waits for the API to answer and logs in; migrations may still be running. */
     public function login(string $username, string $password, int $attempts = 60): void
     {
         for ($try = 1; $try <= $attempts; $try++) {
@@ -19,20 +19,20 @@ final class ApiClient
                     return;
                 }
                 if ($status === 401) {
-                    // El admin lo crea el arranque de la API: puede faltar en los primeros segundos.
+                    // The API startup creates the admin: it may be missing in the first seconds.
                     if ($try >= 20) {
                         throw new RuntimeException('Credenciales rechazadas: revise ADMIN_USERNAME y ADMIN_PASSWORD.');
                     }
                 }
             } catch (ApiUnavailable) {
-                // La API todavía no acepta conexiones.
+                // The API does not accept connections yet.
             }
             sleep(1);
         }
         throw new RuntimeException("La API {$this->baseUrl} no respondió a tiempo.");
     }
 
-    /** Hace la petición y exige el estado esperado. */
+    /** Sends the request and requires the expected status. */
     public function expect(int $expected, string $method, string $path, ?array $json = null): array
     {
         [$status, $body] = $this->request($method, $path, $json);
@@ -56,7 +56,7 @@ final class ApiClient
         return [(int) curl_getinfo($handle, CURLINFO_RESPONSE_CODE), json_decode((string) $raw, true) ?? []];
     }
 
-    /** Prepara una petición sin ejecutarla, para poder lanzar varias a la vez con curl_multi. */
+    /** Prepares a request without running it, so several can be launched at once with curl_multi. */
     public function handle(string $method, string $path, ?array $json = null): CurlHandle
     {
         $headers = ['Accept: application/json', 'Content-Type: application/json'];
@@ -81,7 +81,7 @@ final class ApiClient
 
 final class ApiUnavailable extends RuntimeException {}
 
-/** Lee una variable de entorno obligatoria. */
+/** Reads a required environment variable. */
 function requiredEnv(string $name): string
 {
     $value = getenv($name);

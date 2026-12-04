@@ -1,8 +1,8 @@
 <?php
 
 /**
- * T-21 · Sembrador de demostración POR LA API: 40 expedientes, 10 funcionarios, 15 préstamos y 3 vencidos.
- * Los 3 vencidos se registran por una segunda instancia de la API con el reloj 6 días atrás (plan D-15).
+ * T-21 · Demo seeder THROUGH THE API: 40 dossiers, 10 officials, 15 loans and 3 overdue.
+ * The 3 overdue loans are registered through a second API instance with the clock 6 days back (plan D-15).
  */
 
 require __DIR__.'/ApiClient.php';
@@ -43,7 +43,7 @@ $pastApi = new ApiClient(getenv('API_PAST_URL') ?: 'http://api-past:8000/api/v1'
 
 try {
     $api->login($admin, $password);
-    // El token se valida con el reloj de cada instancia: la atrasada necesita su propio inicio de sesión.
+    // The token is validated with each instance clock: the delayed one needs its own login.
     $pastApi->login($admin, $password);
 
     if ($api->expect(200, 'GET', '/dossiers?q=2024-100001')['total'] > 0) {
@@ -81,19 +81,19 @@ try {
         'items' => array_map(fn (int $i) => ['dossier_id' => $dossiers[$i]['id']], $picked),
     ]);
 
-    // 3 préstamos vencidos: nacen hace 6 días y vencieron hace 1. Cada uno con un funcionario distinto.
+    // 3 overdue loans: created 6 days ago and due 1 day ago. Each one with a different official.
     foreach ([0, 9, 17] as $position => $dossierIndex) {
         $lend($pastApi, $officials[$position], [$dossierIndex]);
     }
 
-    // 12 préstamos al día con los otros 7 funcionarios. Los primeros expedientes se repiten para el reporte.
+    // 12 on-time loans with the other 7 officials. The first dossiers repeat so the report has data.
     $picks = [0, 0, 8, 8, 8, 16, 16, 24, 32, 1, 9, 25];
     $loans = [];
     foreach ($picks as $position => $dossierIndex) {
         $loans[] = $lend($api, $officials[3 + ($position % 7)], [$dossierIndex]);
     }
 
-    // Dos préstamos quedan cerrados para mostrar los tres estados.
+    // Two loans end up closed to show the three statuses.
     foreach (array_slice($loans, 0, 2) as $loan) {
         $api->expect(200, 'POST', "/loans/{$loan['id']}/items/{$loan['items'][0]['id']}/return");
     }
