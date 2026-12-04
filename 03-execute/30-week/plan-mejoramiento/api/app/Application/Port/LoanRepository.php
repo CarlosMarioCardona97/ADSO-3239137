@@ -11,8 +11,8 @@ use DateTimeImmutable;
 interface LoanRepository
 {
     /**
-     * Guarda el préstamo y las unidades de sus expedientes en UNA transacción, con el testigo de versión
-     * (ADR-002). Si otro operador cambió un expediente en medio, lanza DOSSIER_NOT_AVAILABLE y no guarda nada.
+     * Saves the loan and the units of its dossiers in ONE transaction, using the version token
+     * (ADR-002). If another operator changed a dossier meanwhile, throws DOSSIER_NOT_AVAILABLE and saves nothing.
      *
      * @param  list<Dossier>  $dossiers
      */
@@ -22,11 +22,11 @@ interface LoanRepository
 
     public function search(LoanFilter $filter, DateTimeImmutable $now): Page;
 
-    /** Guarda la devolución y suma la unidad en UNA transacción. Si ya estaba devuelta: ITEM_ALREADY_RETURNED. */
+    /** Saves the return and adds the unit back in ONE transaction. If already returned: ITEM_ALREADY_RETURNED. */
     public function recordReturn(LoanItem $item, Dossier $dossier): void;
 
     /**
-     * Q8: líneas sin devolver con due_at anterior a ahora.
+     * Q8: unreturned items whose due_at is before now.
      *
      * @return list<array{loan_id: string, item_id: string, dossier_title: string, filing_number: string, official_name: string, due_at: DateTimeImmutable}>
      */

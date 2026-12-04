@@ -6,7 +6,7 @@ use App\Application\Port\Clock;
 use App\Application\Port\DossierRepository;
 use App\Domain\Exception\BusinessRuleViolation;
 
-/** HU-03 · DELETE /dossiers/{id}: baja lógica (CA-03.5, ADR-003). */
+/** HU-03 · DELETE /dossiers/{id}: soft delete (CA-03.5, ADR-003). */
 final class RetireDossierService
 {
     public function __construct(

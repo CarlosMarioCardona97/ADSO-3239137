@@ -16,9 +16,9 @@ interface OfficialRepository
 
     public function add(Official $official): void;
 
-    /** Q7: expedientes sin devolver del funcionario. */
+    /** Q7: unreturned dossiers of the official. */
     public function openItemsCount(string $officialId): int;
 
-    /** Q7: ¿tiene alguna línea sin devolver y vencida? */
+    /** Q7: does the official have any unreturned and overdue item? */
     public function hasOverdue(string $officialId, DateTimeImmutable $now): bool;
 }

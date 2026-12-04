@@ -2,7 +2,7 @@
 
 namespace App\Application\Port;
 
-/** Genera identificadores UUID v4 como texto. */
+/** Generates UUID v4 identifiers as text. */
 interface IdGenerator
 {
     public function next(): string;

@@ -5,7 +5,7 @@ namespace App\Application\Port;
 use App\Domain\LoanStatus;
 use DateTimeImmutable;
 
-/** Filtros de GET /loans (CA-08.2). */
+/** Filters of GET /loans (CA-08.2). */
 final class LoanFilter
 {
     public function __construct(

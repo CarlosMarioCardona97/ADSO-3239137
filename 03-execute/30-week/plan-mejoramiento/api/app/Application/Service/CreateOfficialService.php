@@ -7,7 +7,7 @@ use App\Application\Port\OfficialRepository;
 use App\Domain\Exception\BusinessRuleViolation;
 use App\Domain\Official;
 
-/** HU-05 · Crear funcionario (CA-05.1): el documento es único. */
+/** HU-05 · Create an official (CA-05.1): the document number is unique. */
 final class CreateOfficialService
 {
     public function __construct(

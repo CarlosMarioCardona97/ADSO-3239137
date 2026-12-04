@@ -10,7 +10,7 @@ use App\Domain\Exception\BusinessRuleViolation;
 use App\Domain\Loan;
 use DateTimeImmutable;
 
-/** HU-08 · Ver un préstamo y listar préstamos con su estado calculado. */
+/** HU-08 · Show a loan and list loans with their computed status. */
 final class LoanQueryService
 {
     public function __construct(
@@ -28,7 +28,7 @@ final class LoanQueryService
         return $this->loans->search($filter, $this->clock->now());
     }
 
-    /** Instante usado para calcular el estado (artículo VII). */
+    /** Instant used to compute the status (article VII). */
     public function now(): DateTimeImmutable
     {
         return $this->clock->now();

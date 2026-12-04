@@ -8,7 +8,7 @@ use App\Domain\Dossier;
 use App\Domain\Exception\BusinessRuleViolation;
 use App\Domain\ValueObject\Quantity;
 
-/** HU-03 · PUT /dossiers/{id}: reemplaza título, dependencia, categoría y total (CA-03.3). */
+/** HU-03 · PUT /dossiers/{id}: replaces title, producing office, category and total (CA-03.3). */
 final class UpdateDossierService
 {
     public function __construct(

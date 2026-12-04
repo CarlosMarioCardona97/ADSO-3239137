@@ -7,7 +7,7 @@ use App\Application\Port\TokenIssuer;
 use App\Application\Port\UserRepository;
 use App\Domain\Exception\BusinessRuleViolation;
 
-/** HU-01 · Iniciar sesión. */
+/** HU-01 · Log in. */
 final class LoginService
 {
     public function __construct(
@@ -21,7 +21,7 @@ final class LoginService
     {
         $user = $this->users->findByUsername(mb_strtolower(trim($username)));
 
-        // CA-01.2: el mismo mensaje si falla el usuario o la clave.
+        // CA-01.2: the same message whether the username or the password is wrong.
         if ($user === null || ! $this->hasher->verify($password, $user->passwordHash)) {
             throw new BusinessRuleViolation('INVALID_CREDENTIALS', 'Usuario o contraseña incorrectos.');
         }

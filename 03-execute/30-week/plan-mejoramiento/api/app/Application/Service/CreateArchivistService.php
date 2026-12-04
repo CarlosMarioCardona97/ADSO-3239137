@@ -8,7 +8,7 @@ use App\Application\Port\UserRepository;
 use App\Domain\Exception\BusinessRuleViolation;
 use App\Domain\User;
 
-/** HU-02 · El admin da de alta archivistas. */
+/** HU-02 · The admin registers archivists. */
 final class CreateArchivistService
 {
     public function __construct(

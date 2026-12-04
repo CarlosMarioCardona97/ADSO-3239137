@@ -2,7 +2,7 @@
 
 namespace App\Application;
 
-/** Resultado paginado del contrato: { items, page, size, total }. */
+/** Paginated result of the contract: { items, page, size, total }. */
 final class Page
 {
     /** @param list<mixed> $items */

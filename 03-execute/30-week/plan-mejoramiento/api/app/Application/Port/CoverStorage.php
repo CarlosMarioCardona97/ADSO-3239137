@@ -2,10 +2,10 @@
 
 namespace App\Application\Port;
 
-/** Almacenamiento de las carátulas (plan D-08). La base solo guarda la clave opaca. */
+/** Cover image storage (plan D-08). The database only keeps the opaque key. */
 interface CoverStorage
 {
-    /** Guarda el binario y devuelve una clave opaca nueva. */
+    /** Stores the binary and returns a new opaque key. */
     public function put(string $bytes, string $extension): string;
 
     public function get(string $key): ?string;

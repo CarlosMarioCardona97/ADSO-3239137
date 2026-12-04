@@ -7,7 +7,7 @@ use App\Application\Port\OfficialRepository;
 use App\Domain\Exception\BusinessRuleViolation;
 use App\Domain\Official;
 
-/** HU-05 · Listar, buscar y consultar funcionarios (CA-05.2). */
+/** HU-05 · List, search and show officials (CA-05.2). */
 final class SearchOfficialsService
 {
     public function __construct(private readonly OfficialRepository $officials) {}

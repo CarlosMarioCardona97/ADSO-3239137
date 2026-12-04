@@ -2,10 +2,10 @@
 
 namespace App\Application\Port;
 
-/** Lectura de las cinco categorías sembradas (no tienen mantenimiento). */
+/** Reads the five seeded categories (they have no maintenance). */
 interface CategoryReader
 {
-    /** @return list<array{id: string, name: string}> en orden por nombre. */
+    /** @return list<array{id: string, name: string}> ordered by name. */
     public function all(): array;
 
     public function nameOf(string $id): ?string;

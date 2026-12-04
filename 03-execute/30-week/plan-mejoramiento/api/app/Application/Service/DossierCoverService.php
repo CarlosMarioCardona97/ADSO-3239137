@@ -7,7 +7,7 @@ use App\Application\Port\DossierRepository;
 use App\Domain\Dossier;
 use App\Domain\Exception\BusinessRuleViolation;
 
-/** HU-03 · Carátula digitalizada (CA-03.4): JPG o PNG de máximo 2 MB, guardada con una clave opaca. */
+/** HU-03 · Scanned cover (CA-03.4): JPG or PNG up to 2 MB, stored under an opaque key. */
 final class DossierCoverService
 {
     public const MAX_BYTES = 2 * 1024 * 1024;
@@ -19,7 +19,7 @@ final class DossierCoverService
         private readonly CoverStorage $storage,
     ) {}
 
-    /** `$detectedMime` lo detecta el adaptador HTTP por el CONTENIDO del archivo, no por la extensión. */
+    /** `$detectedMime` is detected by the HTTP adapter from the file CONTENT, not from its extension. */
     public function upload(string $id, string $bytes, string $detectedMime): Dossier
     {
         $dossier = $this->dossiers->findActive($id) ?? throw BusinessRuleViolation::notFound('el expediente');
@@ -53,7 +53,7 @@ final class DossierCoverService
         return ['bytes' => $bytes, 'mime' => str_ends_with($key, '.png') ? 'image/png' : 'image/jpeg'];
     }
 
-    /** Orden obligatorio (data-model §7): primero se anula cover_key y se guarda; después se borra el binario. */
+    /** Mandatory order (data-model §7): first clear cover_key and save; then delete the binary. */
     public function remove(string $id): void
     {
         $dossier = $this->dossiers->findActive($id) ?? throw BusinessRuleViolation::notFound('el expediente');

@@ -11,7 +11,7 @@ use App\Domain\Exception\BusinessRuleViolation;
 use App\Domain\Loan;
 use App\Domain\Official;
 
-/** HU-06 · Registrar un préstamo. Un servicio, un caso de uso (SRP). */
+/** HU-06 · Register a loan. One service, one use case (SRP). */
 final class LendDossiersService
 {
     public function __construct(
@@ -25,11 +25,11 @@ final class LendDossiersService
     /** @param list<string> $dossierIds */
     public function lend(string $officialId, array $dossierIds, string $userId): Loan
     {
-        // CA-06.1: de 1 a 3 líneas.
+        // CA-06.1: from 1 to 3 items.
         if (count($dossierIds) < 1 || count($dossierIds) > Loan::MAX_ITEMS) {
             throw BusinessRuleViolation::validation('items', 'un préstamo admite de 1 a 3 expedientes');
         }
-        // CA-06.2: sin expedientes repetidos.
+        // CA-06.2: no repeated dossiers.
         if (count(array_unique($dossierIds)) !== count($dossierIds)) {
             throw new BusinessRuleViolation('DUPLICATE_DOSSIER_IN_LOAN', 'Hay un expediente repetido en el préstamo.');
         }
@@ -39,7 +39,7 @@ final class LendDossiersService
         }
 
         $now = $this->clock->now();
-        // RN-3 y CA-06.4: sin vencidos y máximo 3 sin devolver.
+        // RN-3 and CA-06.4: no overdue items and at most 3 unreturned.
         Official::assertCanBorrow(
             $this->officials->openItemsCount($officialId),
             $this->officials->hasOverdue($officialId, $now),
@@ -55,12 +55,12 @@ final class LendDossiersService
                 'No se encontró el expediente.',
                 [['field' => "items[{$index}].dossier_id", 'issue' => 'no existe o está dado de baja']],
             );
-            // CA-06.3: descuenta 1 unidad; si no hay, 409 y no se registra nada.
+            // CA-06.3: takes 1 unit; if none is left, 409 and nothing is saved.
             $loan->addItem($this->ids->next(), $dossier);
             $touched[] = $dossier;
         }
 
-        // Una sola transacción con testigo de versión (ADR-002).
+        // One single transaction with the version token (ADR-002).
         $this->loans->addWithDossiers($loan, $touched);
 
         return $loan;

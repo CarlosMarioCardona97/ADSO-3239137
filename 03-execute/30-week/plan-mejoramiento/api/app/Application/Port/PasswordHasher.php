@@ -2,7 +2,7 @@
 
 namespace App\Application\Port;
 
-/** Hash de contraseñas (plan D-09). El dominio nunca ve la clave en claro. */
+/** Password hashing (plan D-09). The domain never sees the plain password. */
 interface PasswordHasher
 {
     public function hash(string $plain): string;

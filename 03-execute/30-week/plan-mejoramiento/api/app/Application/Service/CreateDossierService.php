@@ -10,7 +10,7 @@ use App\Domain\Exception\BusinessRuleViolation;
 use App\Domain\ValueObject\FilingNumber;
 use App\Domain\ValueObject\Quantity;
 
-/** HU-03 · Crear expediente (CA-03.1, CA-03.2). */
+/** HU-03 · Create a dossier (CA-03.1, CA-03.2). */
 final class CreateDossierService
 {
     public function __construct(

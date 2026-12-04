@@ -5,7 +5,7 @@ namespace App\Application\Service;
 use App\Application\Port\Clock;
 use App\Application\Port\LoanRepository;
 
-/** HU-09 · Expedientes vencidos, de más a menos días de retraso (CA-09.2). */
+/** HU-09 · Overdue dossiers, from most to fewest days late (CA-09.2). */
 final class OverdueItemsService
 {
     public function __construct(

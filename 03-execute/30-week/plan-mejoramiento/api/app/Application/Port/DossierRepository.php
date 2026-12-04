@@ -7,20 +7,20 @@ use App\Domain\Dossier;
 
 interface DossierRepository
 {
-    /** Q1: solo activos, texto parcial en título, dependencia o radicado, orden por título. */
+    /** Q1: active only, partial text in title, producing office or filing number, ordered by title. */
     public function search(?string $text, ?string $categoryId, int $page, int $size): Page;
 
-    /** Q2: null si no existe o está dado de baja. */
+    /** Q2: null when it does not exist or was retired. */
     public function findActive(string $id): ?Dossier;
 
-    /** Incluye los dados de baja (para devoluciones de préstamos viejos). */
+    /** Includes retired dossiers (needed to return old loans). */
     public function find(string $id): ?Dossier;
 
     /**
-     * Q3: expedientes activos por lote.
+     * Q3: active dossiers in a batch.
      *
      * @param  list<string>  $ids
-     * @return array<string, Dossier> indexados por id
+     * @return array<string, Dossier> keyed by id
      */
     public function findActiveMany(array $ids): array;
 
@@ -30,7 +30,7 @@ interface DossierRepository
 
     public function add(Dossier $dossier): void;
 
-    /** Guarda título, dependencia, categoría y total; ajusta las disponibles en el motor. */
+    /** Saves title, producing office, category and total; adjusts available units in the database. */
     public function saveDetails(Dossier $dossier): void;
 
     public function saveCoverKey(Dossier $dossier): void;

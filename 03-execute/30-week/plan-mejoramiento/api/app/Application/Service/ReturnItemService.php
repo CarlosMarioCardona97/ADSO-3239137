@@ -8,7 +8,7 @@ use App\Application\Port\LoanRepository;
 use App\Domain\Exception\BusinessRuleViolation;
 use App\Domain\LoanItem;
 
-/** HU-07 · Devolver una línea a la vez (CA-07.1, CA-07.2). */
+/** HU-07 · Return one item at a time (CA-07.1, CA-07.2). */
 final class ReturnItemService
 {
     public function __construct(
