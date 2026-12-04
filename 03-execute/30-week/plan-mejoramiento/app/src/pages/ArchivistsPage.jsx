@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { api } from '../api.js';
 import { ErrorMessage, Field, Notice } from '../ui.jsx';
 
-// HU-02 · El admin da de alta archivistas. El contrato no incluye un listado de usuarios.
+// HU-02 · The admin registers archivists. The contract has no user listing.
 export default function ArchivistsPage() {
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');

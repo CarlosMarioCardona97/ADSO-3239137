@@ -2,7 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { api } from '../api.js';
 import { ErrorMessage, Field, Notice, Pagination, StatusBadge, formatDate } from '../ui.jsx';
 
-// HU-07 y HU-08 · Listar préstamos, ver sus líneas y devolver una línea a la vez.
+// HU-07 and HU-08 · List loans, show their items and return one item at a time.
 export default function LoansPage() {
   const [officials, setOfficials] = useState([]);
   const [filters, setFilters] = useState({ status: '', official_id: '', from: '', to: '', page: 1 });

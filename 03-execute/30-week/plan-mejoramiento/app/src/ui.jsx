@@ -1,4 +1,4 @@
-// Piezas de interfaz compartidas por las pantallas.
+// Shared UI pieces used by the screens.
 
 const dateFormat = new Intl.DateTimeFormat('es-CO', { dateStyle: 'medium', timeStyle: 'short' });
 

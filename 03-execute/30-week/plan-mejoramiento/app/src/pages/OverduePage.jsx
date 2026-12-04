@@ -2,7 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { api } from '../api.js';
 import { ErrorMessage, Notice, formatDate } from '../ui.jsx';
 
-// HU-09 · Expedientes vencidos, de más a menos días de retraso.
+// HU-09 · Overdue dossiers, from most to fewest days late.
 export default function OverduePage() {
   const [items, setItems] = useState(null);
   const [error, setError] = useState(null);

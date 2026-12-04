@@ -5,7 +5,7 @@ import { ErrorMessage, Field, Notice, Pagination } from '../ui.jsx';
 
 const EMPTY = { title: '', producing_office: '', filing_number: '', category_id: '', total_units: 1 };
 
-// HU-03 y HU-04 · Catálogo de expedientes. Crear, editar, dar de baja y carátula son solo del admin.
+// HU-03 and HU-04 · Dossier catalog. Create, edit, retire and cover are admin only.
 export default function DossiersPage() {
   const { isAdmin } = useAuth();
   const [categories, setCategories] = useState([]);

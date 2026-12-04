@@ -2,7 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { api } from '../api.js';
 import { ErrorMessage, Field, Notice, Pagination } from '../ui.jsx';
 
-// HU-05 · Funcionarios: se crean y se buscan; no se eliminan.
+// HU-05 · Officials: created and searched; never deleted.
 export default function OfficialsPage() {
   const [filters, setFilters] = useState({ q: '', page: 1 });
   const [data, setData] = useState(null);

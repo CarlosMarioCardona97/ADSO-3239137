@@ -4,7 +4,7 @@ import { ErrorMessage, Field, Notice, formatDate } from '../ui.jsx';
 
 const MAX_ITEMS = 3;
 
-// HU-06 · Registrar un préstamo de 1 a 3 expedientes para un funcionario.
+// HU-06 · Register a loan of 1 to 3 dossiers for an official.
 export default function LendPage() {
   const [officialQuery, setOfficialQuery] = useState('');
   const [officials, setOfficials] = useState([]);

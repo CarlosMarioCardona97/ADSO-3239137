@@ -4,7 +4,7 @@ import { ErrorMessage, Field } from '../ui.jsx';
 
 const isoDay = (date) => date.toISOString().slice(0, 10);
 
-// HU-10 · Expedientes más solicitados (solo admin). Usa los valores congelados en cada préstamo.
+// HU-10 · Most requested dossiers (admin only). Uses the values frozen in each loan.
 export default function ReportPage() {
   const today = new Date();
   const [from, setFrom] = useState(isoDay(new Date(today.getTime() - 30 * 86400000)));

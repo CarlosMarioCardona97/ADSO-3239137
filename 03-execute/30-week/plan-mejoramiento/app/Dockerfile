@@ -1,4 +1,4 @@
-# Frontend de Archive: compila React con Vite y lo sirve con nginx.
+# Archive frontend: builds React with Vite and serves it with nginx.
 FROM node:22-alpine AS build
 WORKDIR /app
 COPY package*.json ./

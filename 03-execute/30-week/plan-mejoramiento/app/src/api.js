@@ -1,4 +1,4 @@
-// Único punto de contacto con la API (docs/api-contract.md).
+// Single point of contact with the API (docs/api-contract.md).
 const BASE_URL = import.meta.env.VITE_API_URL ?? 'http://localhost:8000/api/v1';
 const SESSION_KEY = 'archive.session';
 
@@ -83,7 +83,7 @@ export const api = {
   uploadCover: (id, file) => {
     const formData = new FormData();
     formData.append('file', file);
-    // PHP no lee multipart en PUT: se envía POST con _method=PUT, que Laravel interpreta como PUT.
+    // PHP does not parse multipart on PUT: send POST with _method=PUT, which Laravel treats as PUT.
     formData.append('_method', 'PUT');
     return requestJson(`/dossiers/${id}/cover`, { method: 'POST', formData });
   },

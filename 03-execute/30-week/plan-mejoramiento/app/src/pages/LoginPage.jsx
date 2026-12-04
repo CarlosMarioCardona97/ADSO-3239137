@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { useAuth } from '../auth.jsx';
 import { ErrorMessage, Field } from '../ui.jsx';
 
-// HU-01 · Iniciar sesión.
+// HU-01 · Log in.
 export default function LoginPage() {
   const { login } = useAuth();
   const [username, setUsername] = useState('');
