@@ -80,7 +80,7 @@ Si el documento de datos y la base no coinciden, el documento está roto y se co
 
 ## Artículo XI — Idioma
 
-Código, clases, columnas, rutas y códigos de error en **inglés**. Documentación y mensajes al usuario en **español**.
+Código, clases, columnas, rutas, códigos de error y **comentarios del código** en **inglés**. Documentación y mensajes al usuario en **español**.
 Las fechas son instantes **UTC**.
 
 ## Artículo XII — Nada se da por hecho sin evidencia
