@@ -15,7 +15,7 @@ use Illuminate\Database\ConnectionInterface;
 use Illuminate\Database\Query\Builder;
 use Illuminate\Database\QueryException;
 
-/** Préstamos en PostgreSQL con concurrencia optimista sobre el expediente (ADR-002). */
+/** Loans in PostgreSQL with optimistic concurrency on the dossier (ADR-002). */
 final class DbLoanRepository implements LoanRepository
 {
     public function __construct(private readonly ConnectionInterface $db) {}
@@ -25,8 +25,8 @@ final class DbLoanRepository implements LoanRepository
         try {
             $this->db->transaction(function () use ($loan, $dossiers) {
                 foreach ($dossiers as $dossier) {
-                    // Testigo de versión: si otro operador cambió el expediente desde que lo leímos,
-                    // el UPDATE no encuentra la fila (0 filas) y se revierte TODO el préstamo.
+                    // Version token: if another operator changed the dossier since we read it,
+                    // the UPDATE finds no row (0 rows) and the WHOLE loan is rolled back.
                     $affected = $this->db->update(
                         'UPDATE dossier SET available_units = ?, version = version + 1
                          WHERE id = ? AND version = ? AND deleted_at IS NULL',
@@ -55,7 +55,7 @@ final class DbLoanRepository implements LoanRepository
                 ], $loan->items()));
             });
         } catch (QueryException $e) {
-            // Última barrera: el CHECK ck_dossier_available_range (23514).
+            // Last barrier: the ck_dossier_available_range CHECK (23514).
             if ($e->getCode() === '23514') {
                 throw new BusinessRuleViolation('DOSSIER_NOT_AVAILABLE', 'No quedan unidades disponibles del expediente.');
             }
@@ -105,7 +105,7 @@ final class DbLoanRepository implements LoanRepository
     public function recordReturn(LoanItem $item, Dossier $dossier): void
     {
         $this->db->transaction(function () use ($item, $dossier) {
-            // Solo marca la línea si seguía sin devolver: dos devoluciones simultáneas no suman dos veces.
+            // Only marks the item if it was still unreturned: two simultaneous returns never add twice.
             $affected = $this->db->update(
                 'UPDATE loan_item SET returned_at = ? WHERE id = ? AND returned_at IS NULL',
                 [Timestamps::toDb($item->returnedAt()), $item->id],
@@ -139,7 +139,7 @@ final class DbLoanRepository implements LoanRepository
             ])->all();
     }
 
-    /** El estado no está en la base (artículo VII): se filtra con la misma regla que Loan::status(). */
+    /** The status is not in the database (article VII): it is filtered with the same rule as Loan::status(). */
     private function whereStatus(Builder $query, LoanStatus $status, string $now): void
     {
         $pending = fn (Builder $q) => $q->from('loan_item as p')->whereColumn('p.loan_id', 'l.id')->whereNull('p.returned_at');

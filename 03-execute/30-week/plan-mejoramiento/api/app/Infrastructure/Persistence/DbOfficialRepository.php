@@ -11,7 +11,7 @@ use Illuminate\Database\ConnectionInterface;
 use Illuminate\Database\Query\Builder;
 use Illuminate\Database\QueryException;
 
-/** Funcionarios en PostgreSQL. No existe operación de borrado (CA-05.3). */
+/** Officials in PostgreSQL. There is no delete operation (CA-05.3). */
 final class DbOfficialRepository implements OfficialRepository
 {
     public function __construct(private readonly ConnectionInterface $db) {}

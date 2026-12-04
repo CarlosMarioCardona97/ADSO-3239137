@@ -6,8 +6,8 @@ use App\Domain\Exception\BusinessRuleViolation;
 use Illuminate\Http\Request;
 
 /**
- * Lectura y validación de la entrada HTTP con mensajes en español (RN-6). Junta todos los errores de
- * campo en un único 422 VALIDATION_ERROR con `details` (api-contract §1).
+ * Reads and validates HTTP input with user messages in Spanish (RN-6). Collects every field error
+ * into a single 422 VALIDATION_ERROR with `details` (api-contract §1).
  */
 final class Input
 {
@@ -62,7 +62,7 @@ final class Input
         return is_string($value) && trim($value) !== '' ? trim($value) : null;
     }
 
-    /** @return array{0: int, 1: int} página y tamaño (size máximo 50). */
+    /** @return array{0: int, 1: int} page and size (maximum size 50). */
     public function pagination(): array
     {
         $page = $this->request->query('page', '1');
@@ -82,7 +82,7 @@ final class Input
         $this->errors[] = ['field' => $field, 'issue' => $issue];
     }
 
-    /** Lanza un único 422 con todos los campos inválidos, si los hay. */
+    /** Throws a single 422 with every invalid field, if any. */
     public function validate(): void
     {
         if ($this->errors !== []) {

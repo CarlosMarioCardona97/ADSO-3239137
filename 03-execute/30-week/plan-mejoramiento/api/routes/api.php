@@ -11,20 +11,20 @@ use App\Infrastructure\Http\Controllers\ReportController;
 use App\Infrastructure\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
 
-// Prefijo /api/v1 (bootstrap/app.php). Contrato: docs/api-contract.md §3.
+// /api/v1 prefix (bootstrap/app.php). Contract: docs/api-contract.md §3.
 
-// 3.1 Públicos
+// 3.1 Public
 Route::get('/health', HealthController::class);
 Route::post('/auth/login', [AuthController::class, 'login']);
 
 Route::middleware('token')->group(function () {
-    // 3.3 Categorías y 3.4 consulta de expedientes: cualquier usuario autenticado
+    // 3.3 Categories and 3.4 dossier reads: any authenticated user
     Route::get('/categories', [CategoryController::class, 'index']);
     Route::get('/dossiers', [DossierController::class, 'index']);
     Route::get('/dossiers/{id}', [DossierController::class, 'show']);
     Route::get('/dossiers/{id}/cover', [DossierCoverController::class, 'show']);
 
-    // Solo admin
+    // Admin only
     Route::middleware('role:admin')->group(function () {
         Route::post('/users', [UserController::class, 'store']);
         Route::post('/dossiers', [DossierController::class, 'store']);
@@ -35,7 +35,7 @@ Route::middleware('token')->group(function () {
         Route::get('/reports/most-requested', [ReportController::class, 'mostRequested']);
     });
 
-    // Admin y archivista
+    // Admin and archivist
     Route::middleware('role:admin,archivist')->group(function () {
         Route::get('/officials', [OfficialController::class, 'index']);
         Route::get('/officials/{id}', [OfficialController::class, 'show']);
@@ -43,7 +43,7 @@ Route::middleware('token')->group(function () {
 
         Route::post('/loans', [LoanController::class, 'store']);
         Route::get('/loans', [LoanController::class, 'index']);
-        Route::get('/loans/overdue', [LoanController::class, 'overdue']);   // antes de /loans/{id}
+        Route::get('/loans/overdue', [LoanController::class, 'overdue']);   // before /loans/{id}
         Route::get('/loans/{id}', [LoanController::class, 'show']);
         Route::post('/loans/{loanId}/items/{itemId}/return', [LoanController::class, 'returnItem']);
     });

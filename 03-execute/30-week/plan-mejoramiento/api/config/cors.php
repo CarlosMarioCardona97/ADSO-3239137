@@ -1,6 +1,6 @@
 <?php
 
-// CORS: solo el origen del frontend configurado por entorno (api-contract §4).
+// CORS: only the frontend origin configured by environment (api-contract §4).
 return [
     'paths' => ['api/*'],
     'allowed_methods' => ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],

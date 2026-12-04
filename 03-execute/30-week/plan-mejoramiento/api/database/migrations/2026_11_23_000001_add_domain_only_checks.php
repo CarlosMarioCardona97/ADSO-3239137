@@ -4,8 +4,8 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Support\Facades\DB;
 
 /**
- * T-18 · Baja al motor dos invariantes que eran "solo dominio" (artículo VI):
- * el total de unidades es al menos 1 y el rol es admin o archivist.
+ * T-18 · Moves into the database two invariants that were "domain only" (article VI):
+ * total units is at least 1 and the role is admin or archivist.
  */
 return new class extends Migration
 {

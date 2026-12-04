@@ -7,7 +7,7 @@ use App\Infrastructure\Http\Input;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 
-/** POST /auth/login — público (HU-01). */
+/** POST /auth/login — public (HU-01). */
 final class AuthController
 {
     public function __construct(private readonly LoginService $login) {}

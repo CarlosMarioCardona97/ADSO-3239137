@@ -9,7 +9,7 @@ use Firebase\JWT\JWT;
 use Firebase\JWT\Key;
 use Throwable;
 
-/** Adaptador JWT HS256 de 8 horas (plan D-11). Lleva solo `sub` y `role`: ningún dato personal. */
+/** HS256 JWT adapter valid for 8 hours (plan D-11). Carries only `sub` and `role`: no personal data. */
 final class JwtTokenIssuer implements TokenIssuer
 {
     public function __construct(
@@ -37,7 +37,7 @@ final class JwtTokenIssuer implements TokenIssuer
             JWT::$timestamp = $this->clock->now()->getTimestamp();
             $claims = (array) JWT::decode($token, new Key($this->secret, 'HS256'));
         } catch (Throwable) {
-            return null;   // firma inválida, token vencido o mal formado → 401
+            return null;   // invalid signature, expired or malformed token → 401
         }
 
         if (! is_string($claims['sub'] ?? null) || ! is_string($claims['role'] ?? null)) {
@@ -47,7 +47,7 @@ final class JwtTokenIssuer implements TokenIssuer
         return ['sub' => $claims['sub'], 'role' => $claims['role']];
     }
 
-    /** El secreto viene del entorno (artículo IX) y debe ser largo para que HS256 sea seguro. */
+    /** The secret comes from the environment (article IX) and must be long for HS256 to be safe. */
     private function assertSecret(): void
     {
         if (strlen($this->secret) < 32) {

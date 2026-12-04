@@ -7,8 +7,8 @@ use App\Domain\ValueObject\DateRange;
 use Illuminate\Database\ConnectionInterface;
 
 /**
- * Q9 · Reporte de más solicitados (ADR-004): UNA consulta agregada en el motor, agrupada por los valores
- * CONGELADOS de la línea. No une con el catálogo vivo ni expone funcionarios ni archivistas.
+ * Q9 · Most requested report (ADR-004): ONE aggregate query in the database, grouped by the FROZEN
+ * values of the item. It does not join the live catalog and exposes neither officials nor archivists.
  */
 final class DbReportReader implements ReportReader
 {

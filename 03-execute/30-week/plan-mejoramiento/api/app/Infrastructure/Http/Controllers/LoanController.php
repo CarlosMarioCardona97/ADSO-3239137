@@ -15,7 +15,7 @@ use App\Infrastructure\Persistence\Timestamps;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 
-/** /loans — HU-06 a HU-09 (admin y archivista). */
+/** /loans — HU-06 to HU-09 (admin and archivist). */
 final class LoanController
 {
     public function __construct(
@@ -64,7 +64,7 @@ final class LoanController
         $input->validate();
 
         if ($from !== null && $to !== null) {
-            DateRange::fromDates($from, $to);   // fin anterior al inicio → 422 INVALID_DATE_RANGE
+            DateRange::fromDates($from, $to);   // end before start → 422 INVALID_DATE_RANGE
         }
         $filter = new LoanFilter(
             $from !== null ? DateRange::fromDates($from, $from)->from : null,

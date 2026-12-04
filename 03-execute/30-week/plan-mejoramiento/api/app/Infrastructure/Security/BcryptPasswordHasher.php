@@ -4,7 +4,7 @@ namespace App\Infrastructure\Security;
 
 use App\Application\Port\PasswordHasher;
 
-/** Adaptador de hash con bcrypt (plan D-09). La clave en claro nunca se guarda ni se registra. */
+/** bcrypt hashing adapter (plan D-09). The plain password is never stored or logged. */
 final class BcryptPasswordHasher implements PasswordHasher
 {
     public function __construct(private readonly int $cost = 12) {}

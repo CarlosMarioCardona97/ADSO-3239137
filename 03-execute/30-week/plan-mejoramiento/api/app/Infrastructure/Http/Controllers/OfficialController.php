@@ -9,7 +9,7 @@ use App\Infrastructure\Http\Presenter;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 
-/** /officials — HU-05 (admin y archivista). */
+/** /officials — HU-05 (admin and archivist). */
 final class OfficialController
 {
     public function __construct(

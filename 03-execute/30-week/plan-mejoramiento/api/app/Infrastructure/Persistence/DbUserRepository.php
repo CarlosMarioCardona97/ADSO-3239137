@@ -6,7 +6,7 @@ use App\Application\Port\UserRepository;
 use App\Domain\User;
 use Illuminate\Database\ConnectionInterface;
 
-/** Q10 · Usuarios internos. `password_hash` nunca sale de este adaptador hacia HTTP. */
+/** Q10 · Internal users. `password_hash` never leaves this adapter towards HTTP. */
 final class DbUserRepository implements UserRepository
 {
     public function __construct(private readonly ConnectionInterface $db) {}

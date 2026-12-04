@@ -5,7 +5,7 @@ namespace App\Infrastructure\Http\Controllers;
 use App\Application\Service\ListCategoriesService;
 use Illuminate\Http\JsonResponse;
 
-/** GET /categories — autenticado. */
+/** GET /categories — authenticated. */
 final class CategoryController
 {
     public function __construct(private readonly ListCategoriesService $categories) {}

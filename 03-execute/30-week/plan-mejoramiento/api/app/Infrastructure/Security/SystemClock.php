@@ -7,8 +7,8 @@ use DateTimeImmutable;
 use DateTimeZone;
 
 /**
- * Reloj real en UTC. `CLOCK_OFFSET_DAYS` (por defecto 0) solo lo usa la instancia de siembra para crear
- * préstamos vencidos de demostración por la API (plan D-15). El dominio no se entera.
+ * Real clock in UTC. `CLOCK_OFFSET_DAYS` (default 0) is only used by the seeding instance to create
+ * demo overdue loans through the API (plan D-15). The domain does not notice.
  */
 final class SystemClock implements Clock
 {

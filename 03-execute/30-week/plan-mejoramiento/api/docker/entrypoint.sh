@@ -1,6 +1,6 @@
 #!/bin/sh
-# Arranque de la API: aplica las migraciones sobre la base vacía, crea el admin inicial
-# desde el entorno (T-17) y sirve en el puerto 8000 con varios workers (RNF-2).
+# API startup: runs the migrations on the empty database, creates the initial admin
+# from the environment (T-17) and serves on port 8000 with several workers (RNF-2).
 set -e
 php artisan migrate --force
 php artisan archive:bootstrap-admin

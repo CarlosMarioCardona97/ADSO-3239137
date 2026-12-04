@@ -8,8 +8,8 @@ use Illuminate\Http\Request;
 use Symfony\Component\HttpFoundation\Response;
 
 /**
- * CA-01.3 · Autorización por rol en cada endpoint: `role:admin` o `role:admin,archivist`.
- * Rol insuficiente: 403, sin revelar si el recurso existe (api-contract §4).
+ * CA-01.3 · Role authorization on every endpoint: `role:admin` or `role:admin,archivist`.
+ * Insufficient role: 403, without revealing whether the resource exists (api-contract §4).
  */
 final class RequireRole
 {

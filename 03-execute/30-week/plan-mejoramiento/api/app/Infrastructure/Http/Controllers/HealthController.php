@@ -5,7 +5,7 @@ namespace App\Infrastructure\Http\Controllers;
 use Illuminate\Http\JsonResponse;
 
 /**
- * GET /api/v1/health — público. Responde {"status":"ok"} (T-01).
+ * GET /api/v1/health — public. Responds {"status":"ok"} (T-01).
  */
 final class HealthController
 {

@@ -11,8 +11,8 @@ use Illuminate\Database\Query\Builder;
 use Illuminate\Database\QueryException;
 
 /**
- * Expedientes en PostgreSQL. El filtro de baja lógica (`deleted_at IS NULL`) vive en un único lugar:
- * el método active() (ADR-003).
+ * Dossiers in PostgreSQL. The soft-delete filter (`deleted_at IS NULL`) lives in a single place:
+ * the active() method (ADR-003).
  */
 final class DbDossierRepository implements DossierRepository
 {
@@ -97,7 +97,7 @@ final class DbDossierRepository implements DossierRepository
                 'deleted_at' => null,
             ]);
         } catch (QueryException $e) {
-            // Barrera del motor: índice único parcial del radicado (carrera entre dos altas iguales).
+            // Database barrier: partial unique index on the filing number (race between two equal inserts).
             if ($e->getCode() === '23505') {
                 throw new BusinessRuleViolation('FILING_NUMBER_TAKEN', "Ya existe un expediente activo con el radicado {$dossier->filingNumber->value}.");
             }
@@ -106,8 +106,8 @@ final class DbDossierRepository implements DossierRepository
     }
 
     /**
-     * Las disponibles se ajustan EN EL MOTOR con la diferencia del total, así no se pisa un préstamo
-     * que ocurra al mismo tiempo. Si quedaran negativas, el CHECK ck_dossier_available_range lo impide.
+     * Available units are adjusted IN THE DATABASE by the total difference, so a loan happening at the
+     * same time is not overwritten. If they would go negative, the ck_dossier_available_range CHECK prevents it.
      */
     public function saveDetails(Dossier $dossier): void
     {

@@ -10,12 +10,12 @@ use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Http\UploadedFile;
 
-/** /dossiers/{id}/cover — carátula digitalizada (CA-03.4). */
+/** /dossiers/{id}/cover — scanned cover (CA-03.4). */
 final class DossierCoverController
 {
     public function __construct(private readonly DossierCoverService $covers) {}
 
-    /** PUT multipart/form-data con el campo `file`. El tipo se detecta por el CONTENIDO (api-contract §4). */
+    /** PUT multipart/form-data with the `file` field. The type is detected from the CONTENT (api-contract §4). */
     public function update(Request $request, string $id): JsonResponse
     {
         $file = $request->file('file');

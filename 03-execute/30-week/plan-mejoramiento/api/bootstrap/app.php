@@ -21,8 +21,8 @@ return Application::configure(basePath: dirname(__DIR__))
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
-        // Todo error de la API sale con el cuerpo único del contrato (RNF-4).
+        // Every API error uses the single contract body (RNF-4).
         $exceptions->render(fn (Throwable $e, Request $request) => ErrorRenderer::render($e));
-        // Las reglas de negocio no son fallas del servidor: no se registran como error.
+        // Business rules are not server failures: they are not reported as errors.
         $exceptions->dontReport(App\Domain\Exception\BusinessRuleViolation::class);
     })->create();

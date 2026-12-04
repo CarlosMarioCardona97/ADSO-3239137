@@ -12,7 +12,7 @@ use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 
-/** /dossiers — HU-03 y HU-04. */
+/** /dossiers — HU-03 and HU-04. */
 final class DossierController
 {
     public function __construct(

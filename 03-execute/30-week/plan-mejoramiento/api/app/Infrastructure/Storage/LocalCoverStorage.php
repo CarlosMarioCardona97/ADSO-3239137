@@ -7,8 +7,8 @@ use Illuminate\Contracts\Filesystem\Filesystem;
 use Illuminate\Support\Str;
 
 /**
- * Carátulas en disco (plan D-08). La clave es opaca: un UUID con extensión, nunca la ruta real.
- * Cambiar a S3 sería otro adaptador y una línea en la composición (OCP).
+ * Covers on disk (plan D-08). The key is opaque: a UUID with an extension, never the real path.
+ * Moving to S3 would be another adapter and one line in the composition (OCP).
  */
 final class LocalCoverStorage implements CoverStorage
 {

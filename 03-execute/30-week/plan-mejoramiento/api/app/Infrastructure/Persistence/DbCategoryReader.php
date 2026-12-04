@@ -5,7 +5,7 @@ namespace App\Infrastructure\Persistence;
 use App\Application\Port\CategoryReader;
 use Illuminate\Database\ConnectionInterface;
 
-/** Q4 · Las cinco categorías sembradas por la migración. */
+/** Q4 · The five categories seeded by the migration. */
 final class DbCategoryReader implements CategoryReader
 {
     public function __construct(private readonly ConnectionInterface $db) {}

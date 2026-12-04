@@ -9,8 +9,8 @@ use App\Domain\User;
 use Illuminate\Console\Command;
 
 /**
- * T-17 · Crea el administrador inicial desde ADMIN_USERNAME y ADMIN_PASSWORD (plan D-10).
- * Nadie otorga el rol admin en ejecución por la API. Si ya existe, no hace nada.
+ * T-17 · Creates the initial administrator from ADMIN_USERNAME and ADMIN_PASSWORD (plan D-10).
+ * Nobody grants the admin role at runtime through the API. If it already exists, it does nothing.
  */
 final class BootstrapAdminCommand extends Command
 {
@@ -36,7 +36,7 @@ final class BootstrapAdminCommand extends Command
         }
 
         $users->add(User::bootstrapAdmin($ids->next(), $normalized, $hasher->hash($password)));
-        $this->info("Admin «{$normalized}» creado.");   // la clave nunca se imprime (RNF-3)
+        $this->info("Admin «{$normalized}» creado.");   // the password is never printed (RNF-3)
 
         return self::SUCCESS;
     }

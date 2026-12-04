@@ -8,7 +8,7 @@ use Closure;
 use Illuminate\Http\Request;
 use Symfony\Component\HttpFoundation\Response;
 
-/** CA-01.3 · Todo endpoint salvo login y health exige `Authorization: Bearer <token>`. Sin token o inválido: 401. */
+/** CA-01.3 · Every endpoint except login and health requires `Authorization: Bearer <token>`. Missing or invalid: 401. */
 final class AuthenticateToken
 {
     public function __construct(private readonly TokenIssuer $tokens) {}

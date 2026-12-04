@@ -2,7 +2,7 @@
 
 namespace App\Infrastructure\Persistence;
 
-/** PostgreSQL rechaza con error un texto que no es UUID en una columna uuid; se filtra antes de consultar. */
+/** PostgreSQL fails on text that is not a UUID in a uuid column; it is filtered before querying. */
 final class Uuid
 {
     public static function isValid(string $value): bool

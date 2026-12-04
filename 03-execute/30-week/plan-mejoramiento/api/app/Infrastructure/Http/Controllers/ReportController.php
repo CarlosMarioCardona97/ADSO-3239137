@@ -7,7 +7,7 @@ use App\Infrastructure\Http\Input;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 
-/** GET /reports/most-requested — solo admin (HU-10). */
+/** GET /reports/most-requested — admin only (HU-10). */
 final class ReportController
 {
     public function __construct(private readonly MostRequestedReportService $reports) {}

@@ -29,8 +29,8 @@ use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\ServiceProvider;
 
 /**
- * ÚNICO punto de composición (artículo III): aquí, y solo aquí, cada puerto se une con su adaptador.
- * Cambiar un adaptador (por ejemplo, carátulas en S3) es cambiar una línea de este archivo (OCP).
+ * The ONLY composition point (article III): here, and only here, each port meets its adapter.
+ * Changing an adapter (for example, covers on S3) means changing one line of this file (OCP).
  */
 final class PortBindingsServiceProvider extends ServiceProvider
 {

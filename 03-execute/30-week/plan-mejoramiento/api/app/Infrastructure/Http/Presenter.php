@@ -11,7 +11,7 @@ use App\Domain\User;
 use App\Infrastructure\Persistence\Timestamps;
 use DateTimeImmutable;
 
-/** Convierte objetos del dominio en el JSON del contrato (snake_case, fechas UTC con Z). */
+/** Converts domain objects into the contract JSON (snake_case, UTC dates ending in Z). */
 final class Presenter
 {
     /** @return array<string, mixed> */
@@ -35,7 +35,7 @@ final class Presenter
         return ['id' => $o->id, 'full_name' => $o->fullName, 'document_number' => $o->documentNumber];
     }
 
-    /** Sin password ni password_hash (CA-02.3, RNF-3). */
+    /** Without password or password_hash (CA-02.3, RNF-3). */
     public static function user(User $u): array
     {
         return ['id' => $u->id, 'username' => $u->username, 'role' => $u->role->value];

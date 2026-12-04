@@ -4,9 +4,9 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Support\Facades\DB;
 
 /**
- * T-02 · Migración inicial del esquema `archive` (docs/data-model.md §3 a §5 y §9).
- * Se escribe en SQL para que coincida exactamente con el documento: ninguna columna con DEFAULT,
- * CHECK de rango, índices parciales y FK con su política. Todo el DDL vive aquí (ADR-001).
+ * T-02 · Initial migration of the `archive` schema (docs/data-model.md §3 to §5 and §9).
+ * Written in SQL so it matches the document exactly: no column with DEFAULT,
+ * range CHECKs, partial indexes and FKs with their policy. All the DDL lives here (ADR-001).
  */
 return new class extends Migration
 {

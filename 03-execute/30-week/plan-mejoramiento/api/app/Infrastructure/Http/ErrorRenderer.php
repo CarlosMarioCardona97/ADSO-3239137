@@ -11,12 +11,12 @@ use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 use Throwable;
 
 /**
- * Único lugar donde un error se traduce a HTTP (architecture.md §5, RNF-4). Todo error sale con el mismo
- * cuerpo { code, message, details } y nunca con trazas, SQL ni rutas del servidor.
+ * The only place where an error is translated to HTTP (architecture.md §5, RNF-4). Every error uses the same
+ * body { code, message, details } and never exposes traces, SQL or server paths.
  */
 final class ErrorRenderer
 {
-    /** Estado HTTP de cada código de negocio (api-contract §2). */
+    /** HTTP status of each business code (api-contract §2). */
     private const STATUS = [
         'INVALID_CREDENTIALS' => 401,
         'UNAUTHENTICATED' => 401,
