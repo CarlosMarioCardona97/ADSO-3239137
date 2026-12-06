@@ -37,7 +37,9 @@ Qué hace cada operación está en [`spec.md`](spec.md); qué se guarda, en [`da
 | 403 | Rol insuficiente |
 | 404 | No existe (o está dado de baja) |
 | 409 | Conflicto de estado: duplicado, sin unidades, ya devuelto, funcionario con vencidos, expediente con préstamos abiertos |
+| 405 | Método HTTP no permitido en una ruta que sí existe |
 | 422 | Validación: campo inválido, regla de entrada rota, rango de fechas invertido |
+| 500 | Error inesperado del servidor; el detalle solo queda en el log, nunca en la respuesta |
 
 ## 2. Códigos de error de negocio
 
@@ -59,6 +61,8 @@ Qué hace cada operación está en [`spec.md`](spec.md); qué se guarda, en [`da
 | `UNITS_BELOW_LOANED` | 422 | CA-03.3 |
 | `VALIDATION_ERROR` | 422 | Cualquier campo inválido |
 | `INVALID_DATE_RANGE` | 422 | CA-10.2 |
+| `METHOD_NOT_ALLOWED` | 405 | Cualquier ruta llamada con un método que no tiene |
+| `INTERNAL_ERROR` | 500 | RNF-4: error no controlado, con mensaje genérico |
 
 ## 3. Endpoints
 
