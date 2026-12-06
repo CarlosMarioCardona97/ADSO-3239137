@@ -7,20 +7,20 @@ use App\Domain\User;
 
 // T-06 · User and Official: name normalization and valid role.
 
-it('guarda el nombre de usuario en minúsculas y recortado (CA-02.2)', function () {
+it('stores the username lowercase and trimmed (CA-02.2)', function () {
     $user = User::createArchivist('u-1', ' Ana ', 'hash', 'archivist');
     expect($user->username)->toBe('ana')->and($user->role)->toBe(Role::Archivist);
 });
 
-it('rechaza crear un admin por la API (CA-02.3)', function () {
+it('rejects creating an admin through the API (CA-02.3)', function () {
     User::createArchivist('u-1', 'mallory', 'hash', 'admin');
 })->throws(BusinessRuleViolation::class, 'Hay datos inválidos');
 
-it('crea el admin inicial solo desde el arranque', function () {
+it('creates the initial admin only at startup', function () {
     expect(User::bootstrapAdmin('u-0', 'Admin', 'hash')->role)->toBe(Role::Admin);
 });
 
-it('valida el nombre y el documento del funcionario', function () {
+it('validates the name and document of the official', function () {
     $official = Official::register('o-1', ' María Pérez ', '1075123456');
     expect($official->fullName)->toBe('María Pérez');
 

@@ -8,7 +8,7 @@ beforeEach(function () {
     $this->range = '?from='.now('UTC')->subDay()->format('Y-m-d').'&to='.now('UTC')->addDay()->format('Y-m-d');
 });
 
-it('conserva el título viejo aunque se renombre el expediente (CA-10.4)', function () {
+it('keeps the old title even after the dossier is renamed (CA-10.4)', function () {
     $dossier = createDossier($this->admin, '2025-000500', 2, 'Título original');
     $this->postJson('/api/v1/loans', ['official_id' => $this->official['id'], 'items' => [['dossier_id' => $dossier['id']]]], $this->admin)->assertCreated();
 
@@ -23,7 +23,7 @@ it('conserva el título viejo aunque se renombre el expediente (CA-10.4)', funct
         ->assertJsonPath('rows.0.times_requested', 1);
 });
 
-it('ordena de más a menos solicitados y no expone funcionarios (CA-10.1, CA-10.3)', function () {
+it('orders from most to least requested and exposes no officials (CA-10.1, CA-10.3)', function () {
     $popular = createDossier($this->admin, '2025-000510', 3, 'Muy pedido');
     $rare = createDossier($this->admin, '2025-000511', 3, 'Poco pedido');
     $other = createOfficial($this->admin, '1075000501', 'Juan Gómez');
@@ -37,13 +37,13 @@ it('ordena de más a menos solicitados y no expone funcionarios (CA-10.1, CA-10.
     expect($response->getContent())->not->toContain('María')->not->toContain('Juan');
 });
 
-it('valida el rango y responde lista vacía si no hay préstamos (CA-10.2)', function () {
+it('validates the range and returns an empty list when there are no loans (CA-10.2)', function () {
     $this->getJson('/api/v1/reports/most-requested?from=2020-01-01&to=2020-01-31', $this->admin)->assertOk()->assertJsonPath('rows', []);
     $this->getJson('/api/v1/reports/most-requested?from=2026-11-30&to=2026-11-01', $this->admin)
         ->assertStatus(422)->assertJsonPath('code', 'INVALID_DATE_RANGE');
     $this->getJson('/api/v1/reports/most-requested', $this->admin)->assertStatus(422)->assertJsonPath('code', 'VALIDATION_ERROR');
 });
 
-it('es solo para el admin (CA-10.5)', function () {
+it('is admin only (CA-10.5)', function () {
     $this->getJson('/api/v1/reports/most-requested'.$this->range, headersFor('archivist'))->assertForbidden();
 });

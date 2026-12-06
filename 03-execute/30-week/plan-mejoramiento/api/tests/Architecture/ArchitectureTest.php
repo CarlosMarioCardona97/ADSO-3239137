@@ -3,28 +3,28 @@
 // T-19 · Architecture tests: they verify articles I, II and III of the constitution.
 // If someone adds a forbidden dependency, this test fails.
 
-arch('artículo I: el dominio no depende de Laravel ni de las otras capas')
+arch('article I: the domain depends on neither Laravel nor the other layers')
     ->expect('App\Domain')
     ->not->toUse(['Illuminate', 'App\Application', 'App\Infrastructure', 'App\Providers']);
 
-arch('artículo II: la aplicación solo conoce el dominio y sus propios puertos')
+arch('article II: the application only knows the domain and its own ports')
     ->expect('App\Application')
     ->not->toUse(['Illuminate', 'App\Infrastructure', 'App\Providers']);
 
-arch('artículo II: los puertos son interfaces (salvo los objetos de datos que viajan por ellos)')
+arch('article II: ports are interfaces (except the data objects that travel through them)')
     ->expect('App\Application\Port')
     ->toBeInterfaces()
     ->ignoring('App\Application\Port\LoanFilter');
 
-arch('artículo III: solo la composición y la propia infraestructura conocen los adaptadores de salida')
+arch('article III: only the composition root and the infrastructure itself know the outbound adapters')
     ->expect(['App\Infrastructure\Persistence', 'App\Infrastructure\Security', 'App\Infrastructure\Storage'])
     ->toOnlyBeUsedIn(['App\Infrastructure', 'App\Providers\PortBindingsServiceProvider']);
 
-arch('artículo IV (SRP): un servicio de aplicación por caso de uso, final y con sufijo Service')
+arch('article IV (SRP): one application service per use case, final and with the Service suffix')
     ->expect('App\Application\Service')
     ->toBeFinal()
     ->toHaveSuffix('Service');
 
-arch('no quedan funciones de depuración en el código')
+arch('no debugging functions are left in the code')
     ->expect(['dd', 'dump', 'var_dump', 'print_r', 'ray'])
     ->not->toBeUsed();

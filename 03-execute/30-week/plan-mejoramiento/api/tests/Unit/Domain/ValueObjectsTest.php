@@ -7,37 +7,37 @@ use App\Domain\ValueObject\Quantity;
 
 // T-03 · Value objects: filing number AAAA-NNNNNN, quantity > 0, end >= start.
 
-it('acepta un radicado con formato AAAA-NNNNNN y lo recorta', function () {
+it('accepts a filing number with the AAAA-NNNNNN format and trims it', function () {
     expect(FilingNumber::fromString(' 2024-000153 ')->value)->toBe('2024-000153');
 });
 
-it('rechaza radicados con formato inválido', function (string $raw) {
+it('rejects filing numbers with an invalid format', function (string $raw) {
     FilingNumber::fromString($raw);
 })->with(['2024-153', '24-000153', '2024000153', 'ABCD-000153', ''])
     ->throws(BusinessRuleViolation::class);
 
-it('rechaza cantidades menores que 1', function (int $value) {
+it('rejects quantities lower than 1', function (int $value) {
     Quantity::of($value);
 })->with([0, -3])->throws(BusinessRuleViolation::class);
 
-it('acepta cantidades desde 1', function () {
+it('accepts quantities from 1', function () {
     expect(Quantity::of(1)->value)->toBe(1);
 });
 
-it('rechaza un rango con fin anterior al inicio con INVALID_DATE_RANGE', function () {
+it('rejects a range whose end is before its start with INVALID_DATE_RANGE', function () {
     try {
         DateRange::fromDates('2026-11-10', '2026-11-01');
-        $this->fail('Debía lanzar la excepción');
+        $this->fail('It should have thrown the exception');
     } catch (BusinessRuleViolation $e) {
         expect($e->errorCode)->toBe('INVALID_DATE_RANGE');
     }
 });
 
-it('trata el fin del rango como inclusivo', function () {
+it('treats the end of the range as inclusive', function () {
     $range = DateRange::fromDates('2026-11-01', '2026-11-01');
     expect($range->toExclusive()->format('Y-m-d'))->toBe('2026-11-02');
 });
 
-it('rechaza fechas que no son AAAA-MM-DD', function () {
+it('rejects dates that are not AAAA-MM-DD', function () {
     DateRange::fromDates('2026-13-01', '2026-11-30');
 })->throws(BusinessRuleViolation::class);

@@ -29,12 +29,12 @@ beforeEach(function () {
     $this->covers = new DossierCoverService($dossiers, new InMemoryCovers($this->store));
 });
 
-it('crea el expediente con la categoría y las disponibles iguales al total (CA-03.1)', function () {
+it('creates the dossier with its category and available equal to total (CA-03.1)', function () {
     $dossier = $this->create->create('Contrato 045', 'Infraestructura', '2024-000153', CONTRACTS, 2);
     expect($dossier->categoryName())->toBe('Contratos')->and($dossier->availableUnits())->toBe(2);
 });
 
-it('rechaza un radicado repetido entre activos y lo libera tras la baja (CA-03.2, ADR-003)', function () {
+it('rejects a filing number repeated among active dossiers and frees it after retirement (CA-03.2, ADR-003)', function () {
     $first = $this->create->create('Contrato 045', 'Infraestructura', '2024-000153', CONTRACTS, 1);
     expect(fn () => $this->create->create('Otro', 'Hacienda', '2024-000153', CONTRACTS, 1))
         ->toThrow(BusinessRuleViolation::class, 'Ya existe');
@@ -43,11 +43,11 @@ it('rechaza un radicado repetido entre activos y lo libera tras la baja (CA-03.2
     expect($this->create->create('Otro', 'Hacienda', '2024-000153', CONTRACTS, 1)->filingNumber->value)->toBe('2024-000153');
 });
 
-it('rechaza una categoría inexistente', function () {
+it('rejects an unknown category', function () {
     $this->create->create('Contrato', 'Oficina', '2024-000001', 'no-existe', 1);
 })->throws(BusinessRuleViolation::class);
 
-it('actualiza datos y total (CA-03.3)', function () {
+it('updates data and total (CA-03.3)', function () {
     $dossier = $this->create->create('Contrato 045', 'Infraestructura', '2024-000153', CONTRACTS, 2);
     $updated = $this->update->update($dossier->id, 'Avalúo predial', 'Hacienda', PROPERTY, 4);
     expect($updated->title())->toBe('Avalúo predial')
@@ -55,7 +55,7 @@ it('actualiza datos y total (CA-03.3)', function () {
         ->and($updated->availableUnits())->toBe(4);
 });
 
-it('busca por texto parcial, filtra por categoría y pagina con total (CA-04.1, CA-04.2)', function () {
+it('searches by partial text, filters by category and paginates with a total (CA-04.1, CA-04.2)', function () {
     $this->create->create('Contrato de obra', 'Infraestructura', '2024-000001', CONTRACTS, 1);
     $this->create->create('Acta de concejo', 'Secretaría General', '2024-000002', '44444444-4444-4444-8444-444444444444', 1);
     $this->create->create('Contrato de aseo', 'Servicios', '2024-000003', CONTRACTS, 1);
@@ -67,13 +67,13 @@ it('busca por texto parcial, filtra por categoría y pagina con total (CA-04.1, 
     expect($this->search->search('2024-000002', null, 1, 20)->total)->toBe(1);
 });
 
-it('responde 404 para un expediente dado de baja (CA-04.3)', function () {
+it('responds 404 for a retired dossier (CA-04.3)', function () {
     $dossier = $this->create->create('Contrato', 'Oficina', '2024-000001', CONTRACTS, 1);
     $this->retire->retire($dossier->id);
     $this->search->get($dossier->id);
 })->throws(BusinessRuleViolation::class, 'No se encontró');
 
-it('guarda una clave opaca para la carátula y la borra en orden (CA-03.4)', function () {
+it('stores an opaque key for the cover and deletes it in order (CA-03.4)', function () {
     $dossier = $this->create->create('Contrato', 'Oficina', '2024-000001', CONTRACTS, 1);
     $png = "\x89PNG".str_repeat('a', 100);
 
@@ -86,7 +86,7 @@ it('guarda una clave opaca para la carátula y la borra en orden (CA-03.4)', fun
         ->and($this->store->covers)->toBe([]);
 });
 
-it('rechaza carátulas que no son JPG o PNG o pesan más de 2 MB', function () {
+it('rejects covers that are not JPG or PNG or weigh more than 2 MB', function () {
     $dossier = $this->create->create('Contrato', 'Oficina', '2024-000001', CONTRACTS, 1);
     expect(fn () => $this->covers->upload($dossier->id, 'GIF89a', 'image/gif'))->toThrow(BusinessRuleViolation::class)
         ->and(fn () => $this->covers->upload($dossier->id, str_repeat('a', 3 * 1024 * 1024), 'image/png'))->toThrow(BusinessRuleViolation::class);

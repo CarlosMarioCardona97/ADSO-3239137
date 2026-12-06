@@ -18,14 +18,14 @@ function lendVia(array $headers, string $officialId, array $dossierIds)
     ], $headers);
 }
 
-it('crea, busca y consulta funcionarios con su conteo sin devolver (HU-05)', function () {
+it('creates, searches and shows officials with their unreturned count (HU-05)', function () {
     $this->postJson('/api/v1/officials', ['full_name' => 'Otra', 'document_number' => '1075000400'], $this->archivist)
         ->assertStatus(409)->assertJsonPath('code', 'DOCUMENT_TAKEN');
     $this->getJson('/api/v1/officials?q=1075000400', $this->archivist)->assertJsonPath('total', 1);
     $this->getJson("/api/v1/officials/{$this->official['id']}", $this->archivist)->assertJsonPath('active_loans', 0);
 });
 
-it('registra un préstamo con vencimiento a 5 días y valores congelados (HU-06)', function () {
+it('registers a loan with a 5-day due date and frozen values (HU-06)', function () {
     $dossier = createDossier($this->admin, '2025-000400', 2);
 
     $loan = lendVia($this->archivist, $this->official['id'], [$dossier['id']])
@@ -41,7 +41,7 @@ it('registra un préstamo con vencimiento a 5 días y valores congelados (HU-06)
     $this->getJson("/api/v1/officials/{$this->official['id']}", $this->archivist)->assertJsonPath('active_loans', 1);
 });
 
-it('aplica los límites del préstamo (CA-06.1, CA-06.2, CA-06.4)', function () {
+it('applies the loan limits (CA-06.1, CA-06.2, CA-06.4)', function () {
     $ids = array_map(fn ($n) => createDossier($this->admin, "2025-00041{$n}")['id'], [1, 2, 3, 4]);
 
     lendVia($this->archivist, $this->official['id'], [])->assertStatus(422);
@@ -53,7 +53,7 @@ it('aplica los límites del préstamo (CA-06.1, CA-06.2, CA-06.4)', function () 
         ->assertStatus(422)->assertJsonPath('code', 'OFFICIAL_LIMIT_EXCEEDED')->assertJsonPath('details.0.issue', 'sin devolver actualmente: 2');
 });
 
-it('bloquea al funcionario con vencidos y los lista con días de retraso (CA-06.5, HU-09)', function () {
+it('blocks an official with overdue items and lists them with days late (CA-06.5, HU-09)', function () {
     $first = createDossier($this->admin, '2025-000420');
     $second = createDossier($this->admin, '2025-000421');
     $loan = lendVia($this->archivist, $this->official['id'], [$first['id']])->json();
@@ -71,7 +71,7 @@ it('bloquea al funcionario con vencidos y los lista con días de retraso (CA-06.
     $this->getJson("/api/v1/loans/{$loan['id']}", $this->archivist)->assertJsonPath('status', 'overdue');
 });
 
-it('devuelve una línea a la vez, nunca dos veces, y cierra el préstamo (HU-07)', function () {
+it('returns one item at a time, never twice, and closes the loan (HU-07)', function () {
     $a = createDossier($this->admin, '2025-000430');
     $b = createDossier($this->admin, '2025-000431');
     $loan = lendVia($this->archivist, $this->official['id'], [$a['id'], $b['id']])->json();
@@ -86,7 +86,7 @@ it('devuelve una línea a la vez, nunca dos veces, y cierra el préstamo (HU-07)
     expect(DB::table('dossier')->whereIn('id', [$a['id'], $b['id']])->sum('available_units'))->toBe(2);
 });
 
-it('lista préstamos por estado, funcionario y fecha, del más reciente al más antiguo (HU-08)', function () {
+it('lists loans by status, official and date, newest first (HU-08)', function () {
     $a = createDossier($this->admin, '2025-000440');
     $b = createDossier($this->admin, '2025-000441');
     $first = lendVia($this->archivist, $this->official['id'], [$a['id']])->json();

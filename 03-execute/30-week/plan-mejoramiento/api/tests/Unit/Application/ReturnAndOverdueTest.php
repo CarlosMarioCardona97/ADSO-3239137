@@ -36,7 +36,7 @@ beforeEach(function () {
     }
 });
 
-it('devuelve una línea, suma la unidad y cierra el préstamo al final (CA-07.1, CA-07.4)', function () {
+it('returns an item, adds the unit back and closes the loan at the end (CA-07.1, CA-07.4)', function () {
     $loan = $this->lend->lend('o-1', ['d-1', 'd-2'], 'u-1');
     [$first, $second] = $loan->items();
 
@@ -49,21 +49,21 @@ it('devuelve una línea, suma la unidad y cierra el préstamo al final (CA-07.1,
     expect($this->query->get($loan->id)->status($this->clock->now()))->toBe(LoanStatus::Closed);
 });
 
-it('responde ITEM_ALREADY_RETURNED y nunca suma dos veces (CA-07.2)', function () {
+it('responds ITEM_ALREADY_RETURNED and never adds twice (CA-07.2)', function () {
     $loan = $this->lend->lend('o-1', ['d-1'], 'u-1');
     $itemId = $loan->items()[0]->id;
     $this->return->returnItem($loan->id, $itemId);
 
     try {
         $this->return->returnItem($loan->id, $itemId);
-        $this->fail('Debía fallar');
+        $this->fail('It should have failed');
     } catch (BusinessRuleViolation $e) {
         expect($e->errorCode)->toBe('ITEM_ALREADY_RETURNED')
             ->and($this->store->dossiers['d-1']->availableUnits())->toBe(2);
     }
 });
 
-it('lista los vencidos con días de retraso, de más a menos (CA-09.1, CA-09.2)', function () {
+it('lists overdue items with days late, from most to fewest (CA-09.1, CA-09.2)', function () {
     $this->lend->lend('o-1', ['d-1'], 'u-1');
     $this->clock->advanceDays(2);
     $this->lend->lend('o-2', ['d-2'], 'u-1');

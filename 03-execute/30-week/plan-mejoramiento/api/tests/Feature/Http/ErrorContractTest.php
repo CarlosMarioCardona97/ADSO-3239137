@@ -3,15 +3,15 @@
 // T-16 · RNF-4: every HTTP error uses the same body { code, message, details } and never leaks internals.
 
 dataset('error cases', [
-    'sin token' => fn () => [test()->getJson('/api/v1/dossiers'), 401],
-    'rol insuficiente' => fn () => [test()->getJson('/api/v1/reports/most-requested?from=2026-01-01&to=2026-01-02', headersFor('archivist')), 403],
-    'id inexistente' => fn () => [test()->getJson('/api/v1/loans/00000000-0000-4000-8000-000000000000', headersFor('admin')), 404],
-    'id que no es uuid' => fn () => [test()->getJson('/api/v1/officials/abc', headersFor('admin')), 404],
-    'ruta inexistente' => fn () => [test()->getJson('/api/v1/no-existe', headersFor('admin')), 404],
-    'validación' => fn () => [test()->postJson('/api/v1/officials', ['full_name' => ''], headersFor('admin')), 422],
+    'without token' => fn () => [test()->getJson('/api/v1/dossiers'), 401],
+    'insufficient role' => fn () => [test()->getJson('/api/v1/reports/most-requested?from=2026-01-01&to=2026-01-02', headersFor('archivist')), 403],
+    'unknown id' => fn () => [test()->getJson('/api/v1/loans/00000000-0000-4000-8000-000000000000', headersFor('admin')), 404],
+    'id that is not a uuid' => fn () => [test()->getJson('/api/v1/officials/abc', headersFor('admin')), 404],
+    'unknown route' => fn () => [test()->getJson('/api/v1/no-existe', headersFor('admin')), 404],
+    'validation' => fn () => [test()->postJson('/api/v1/officials', ['full_name' => ''], headersFor('admin')), 422],
 ]);
 
-it('usa el cuerpo único de error', function (array $case) {
+it('uses the single error body', function (array $case) {
     [$response, $status] = $case;
 
     $response->assertStatus($status)->assertJsonStructure(['code', 'message', 'details']);
@@ -23,7 +23,7 @@ it('usa el cuerpo único de error', function (array $case) {
         ->not->toContain('password');
 })->with('error cases');
 
-it('lista cada campo inválido en details', function () {
+it('lists every invalid field in details', function () {
     $this->postJson('/api/v1/dossiers', ['title' => 'Solo título'], headersFor('admin'))
         ->assertStatus(422)
         ->assertJsonPath('details.0.field', 'producing_office')

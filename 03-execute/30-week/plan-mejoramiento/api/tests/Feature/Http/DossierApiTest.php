@@ -6,7 +6,7 @@ beforeEach(function () {
     $this->admin = headersFor('admin');
 });
 
-it('crea con disponibles iguales al total y rechaza radicados repetidos o mal formados (CA-03.1, CA-03.2)', function () {
+it('creates with available equal to total and rejects repeated or malformed filing numbers (CA-03.1, CA-03.2)', function () {
     $dossier = createDossier($this->admin, '2025-000300', 3);
     expect($dossier['available_units'])->toBe(3)
         ->and($dossier['category'])->toBe(['id' => CATEGORY_CONTRACTS, 'name' => 'Contratos']);
@@ -22,7 +22,7 @@ it('crea con disponibles iguales al total y rechaza radicados repetidos o mal fo
     ], $this->admin)->assertStatus(422)->assertJsonPath('code', 'VALIDATION_ERROR');
 });
 
-it('ajusta las disponibles al cambiar el total y no deja negativas (CA-03.3)', function () {
+it('adjusts available units when the total changes and never leaves them negative (CA-03.3)', function () {
     $dossier = createDossier($this->admin, '2025-000301', 2);
     $official = createOfficial($this->admin, '1075000301');
     $this->postJson('/api/v1/loans', ['official_id' => $official['id'], 'items' => [['dossier_id' => $dossier['id']]]], $this->admin)
@@ -36,7 +36,7 @@ it('ajusta las disponibles al cambiar el total y no deja negativas (CA-03.3)', f
         ->assertJsonPath('available_units', 0);
 });
 
-it('busca por texto, filtra por categoría y pagina con total (CA-04.1, CA-04.2)', function () {
+it('searches by text, filters by category and paginates with a total (CA-04.1, CA-04.2)', function () {
     createDossier($this->admin, '2025-000310', 1, 'Contrato de aseo');
     createDossier($this->admin, '2025-000311', 1, 'Contrato de obra');
     createDossier($this->admin, '2025-000312', 1, 'Licencia de construcción');
@@ -51,7 +51,7 @@ it('busca por texto, filtra por categoría y pagina con total (CA-04.1, CA-04.2)
     $this->getJson('/api/v1/dossiers?size=51', $this->admin)->assertStatus(422);
 });
 
-it('da de baja lógica: 409 con préstamos abiertos, luego 204 y 404 (CA-03.5, CA-04.3)', function () {
+it('soft deletes: 409 with open loans, then 204 and 404 (CA-03.5, CA-04.3)', function () {
     $dossier = createDossier($this->admin, '2025-000320', 1);
     $official = createOfficial($this->admin, '1075000320');
     $loan = $this->postJson('/api/v1/loans', ['official_id' => $official['id'], 'items' => [['dossier_id' => $dossier['id']]]], $this->admin)->json();
@@ -66,7 +66,7 @@ it('da de baja lógica: 409 con préstamos abiertos, luego 204 y 404 (CA-03.5, C
     $this->getJson("/api/v1/loans/{$loan['id']}", $this->admin)->assertOk()->assertJsonPath('items.0.filing_number', '2025-000320');
 });
 
-it('solo el admin crea, edita o da de baja expedientes', function () {
+it('only the admin creates, edits or retires dossiers', function () {
     $archivist = headersFor('archivist');
     $this->postJson('/api/v1/dossiers', [], $archivist)->assertForbidden();
     $this->getJson('/api/v1/dossiers', $archivist)->assertOk();

@@ -18,7 +18,7 @@ function newDossier(string $filing, string $title = 'Acta de concejo 12'): Dossi
     return Dossier::register((string) Str::uuid(), $title, 'Secretaría General', FilingNumber::fromString($filing), CATEGORY_RECORDS, 'Actas', Quantity::of(2));
 }
 
-it('guarda y recupera un expediente con su categoría', function () {
+it('saves and loads a dossier with its category', function () {
     $repo = app(DossierRepository::class);
     $dossier = newDossier('2025-000001');
     $repo->add($dossier);
@@ -30,7 +30,7 @@ it('guarda y recupera un expediente con su categoría', function () {
         ->and($found->version())->toBe(1);
 });
 
-it('busca solo activos, por texto parcial y en orden por título (Q1)', function () {
+it('searches active only, by partial text and ordered by title (Q1)', function () {
     $repo = app(DossierRepository::class);
     $repo->add(newDossier('2025-000002', 'Acta B'));
     $repo->add(newDossier('2025-000003', 'Acta A'));
@@ -46,7 +46,7 @@ it('busca solo activos, por texto parcial y en orden por título (Q1)', function
         ->and($repo->find($retired->id))->not->toBeNull();
 });
 
-it('permite reutilizar el radicado de un expediente dado de baja (índice parcial, ADR-003)', function () {
+it('allows reusing the filing number of a retired dossier (partial index, ADR-003)', function () {
     $repo = app(DossierRepository::class);
     $first = newDossier('2025-000005');
     $repo->add($first);
@@ -59,7 +59,7 @@ it('permite reutilizar el radicado de un expediente dado de baja (índice parcia
     expect(DB::table('dossier')->where('filing_number', '2025-000005')->count())->toBe(2);
 });
 
-it('guarda funcionarios y usuarios sin exponer la clave', function () {
+it('saves officials and users without exposing the password', function () {
     $officials = app(OfficialRepository::class);
     $official = Official::register((string) Str::uuid(), 'Juan Gómez', '1075000099');
     $officials->add($official);
@@ -72,7 +72,7 @@ it('guarda funcionarios y usuarios sin exponer la clave', function () {
     expect($users->findByUsername('ana')->passwordHash)->toStartWith('$2y$');
 });
 
-it('no tiene ninguna columna con DEFAULT (T-02)', function () {
+it('has no column with DEFAULT (T-02)', function () {
     $defaults = DB::selectOne(
         "SELECT count(*) AS total FROM information_schema.columns
           WHERE table_schema = 'archive' AND column_default IS NOT NULL"

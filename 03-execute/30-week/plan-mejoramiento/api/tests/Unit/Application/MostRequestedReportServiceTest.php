@@ -31,7 +31,7 @@ beforeEach(function () {
     $this->store->dossiers['d-2'] = Dossier::register('d-2', 'Acta 12', 'Concejo', FilingNumber::fromString('2024-000002'), 'c', 'Actas', Quantity::of(3));
 });
 
-it('ordena de más a menos solicitados y no muestra funcionarios (CA-10.1, CA-10.3)', function () {
+it('orders from most to least requested and shows no officials (CA-10.1, CA-10.3)', function () {
     $first = $this->lend->lend('o-1', ['d-1', 'd-2'], 'u-1');
     foreach ($first->items() as $item) {
         $this->return->returnItem($first->id, $item->id);
@@ -45,14 +45,14 @@ it('ordena de más a menos solicitados y no muestra funcionarios (CA-10.1, CA-10
         ->and(array_keys($report['rows'][0]))->not->toContain('official_name');
 });
 
-it('conserva el título viejo aunque se renombre el expediente (CA-10.4)', function () {
+it('keeps the old title even after the dossier is renamed (CA-10.4)', function () {
     $this->lend->lend('o-1', ['d-1'], 'u-1');
     $this->store->dossiers['d-1']->update('Contrato 045 renombrado', 'Infraestructura', 'c', 'Contratos', Quantity::of(3));
 
     expect($this->report->report('2026-11-01', '2026-11-30')['rows'][0]['dossier_title'])->toBe('Contrato 045');
 });
 
-it('devuelve lista vacía para un rango sin préstamos y 422 para un rango invertido (CA-10.2)', function () {
+it('returns an empty list for a range without loans and 422 for an inverted range (CA-10.2)', function () {
     expect($this->report->report('2026-01-01', '2026-01-31')['rows'])->toBe([]);
     $this->report->report('2026-11-30', '2026-11-01');
 })->throws(BusinessRuleViolation::class, 'La fecha final');

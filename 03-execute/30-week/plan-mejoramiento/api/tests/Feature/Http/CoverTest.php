@@ -19,12 +19,12 @@ beforeEach(function () {
     $this->dossier = createDossier($this->admin, '2025-000200');
 });
 
-it('arranca sin carátula: cover_key es null, nunca cadena vacía', function () {
+it('starts without a cover: cover_key is null, never an empty string', function () {
     expect($this->dossier['cover_key'])->toBeNull();
     $this->getJson("/api/v1/dossiers/{$this->dossier['id']}/cover", $this->admin)->assertNotFound();
 });
 
-it('acepta un PNG de 2 MB y guarda una clave opaca', function () {
+it('accepts a 2 MB PNG and stores an opaque key', function () {
     $response = $this->put("/api/v1/dossiers/{$this->dossier['id']}/cover", ['file' => pngOfSize(2 * 1024 * 1024)], $this->admin)
         ->assertOk();
 
@@ -35,7 +35,7 @@ it('acepta un PNG de 2 MB y guarda una clave opaca', function () {
         ->assertOk()->assertHeader('Content-Type', 'image/png');
 });
 
-it('rechaza más de 2 MB y archivos que no son imagen aunque digan .png', function () {
+it('rejects more than 2 MB and files that are not images even if named .png', function () {
     $this->put("/api/v1/dossiers/{$this->dossier['id']}/cover", ['file' => pngOfSize(3 * 1024 * 1024)], $this->admin)
         ->assertStatus(422)->assertJsonPath('code', 'VALIDATION_ERROR');
 
@@ -44,7 +44,7 @@ it('rechaza más de 2 MB y archivos que no son imagen aunque digan .png', functi
         ->assertStatus(422)->assertJsonPath('details.0.field', 'file');
 });
 
-it('quita la carátula: primero anula la clave y luego borra el archivo', function () {
+it('removes the cover: first clears the key and then deletes the file', function () {
     $key = $this->put("/api/v1/dossiers/{$this->dossier['id']}/cover", ['file' => pngOfSize(1024)], $this->admin)->json('cover_key');
     Storage::disk('local')->assertExists("covers/{$key}");
 

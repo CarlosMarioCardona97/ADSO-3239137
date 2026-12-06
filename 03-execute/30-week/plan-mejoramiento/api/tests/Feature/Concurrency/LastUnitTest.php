@@ -9,7 +9,7 @@ use Illuminate\Support\Str;
 
 // T-13 · RNF-2 · Two archivists hand out the LAST unit at the same time: one wins and the other gets 409 (ADR-002).
 
-it('deja pasar solo un préstamo cuando dos operadores leen la misma última unidad', function () {
+it('lets only one loan through when two operators read the same last unit', function () {
     $admin = headersFor('admin');
     $dossier = createDossier($admin, '2025-000100', 1);
     $first = createOfficial($admin, '1075000101', 'Operador uno pide');
@@ -33,7 +33,7 @@ it('deja pasar solo un préstamo cuando dos operadores leen la misma última uni
 
     try {
         $loans->addWithDossiers($loanB, [$readByB]);             // B arrives late: stale version
-        $this->fail('El segundo préstamo debía rechazarse');
+        $this->fail('The second loan should have been rejected');
     } catch (BusinessRuleViolation $e) {
         expect($e->errorCode)->toBe('DOSSIER_NOT_AVAILABLE');
     }
@@ -43,7 +43,7 @@ it('deja pasar solo un préstamo cuando dos operadores leen la misma última uni
         ->and(DB::table('dossier')->where('id', $dossier['id'])->value('available_units'))->toBe(0);
 });
 
-it('responde 409 por HTTP al pedir un expediente sin unidades y no registra nada', function () {
+it('responds 409 over HTTP when a dossier has no units left and saves nothing', function () {
     $admin = headersFor('admin');
     $dossier = createDossier($admin, '2025-000101', 1);
     $a = createOfficial($admin, '1075000103');
@@ -56,7 +56,7 @@ it('responde 409 por HTTP al pedir un expediente sin unidades y no registra nada
     expect(DB::table('loan')->count())->toBe(1);
 });
 
-it('la base rechaza unidades fuera de rango aunque se escriba por fuera del sistema (última barrera)', function () {
+it('the database rejects out-of-range units even when written outside the system (last barrier)', function () {
     $admin = headersFor('admin');
     $dossier = createDossier($admin, '2025-000102', 1);
 

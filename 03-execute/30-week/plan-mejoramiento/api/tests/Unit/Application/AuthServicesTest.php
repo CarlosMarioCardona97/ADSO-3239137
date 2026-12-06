@@ -20,39 +20,39 @@ beforeEach(function () {
     $this->users->add(User::bootstrapAdmin('admin-id', 'admin', $this->security->hash('Admin-2026')));
 });
 
-it('entrega un token de 8 horas con credenciales válidas (CA-01.1)', function () {
+it('returns an 8-hour token with valid credentials (CA-01.1)', function () {
     $result = $this->login->login(' ADMIN ', 'Admin-2026');
     expect($result['token_type'])->toBe('Bearer')
         ->and($result['expires_in'])->toBe(28800)
         ->and($result['role'])->toBe('admin');
 });
 
-it('responde lo mismo si falla el usuario o la clave (CA-01.2)', function (string $user, string $pass) {
+it('responds the same whether the username or the password is wrong (CA-01.2)', function (string $user, string $pass) {
     try {
         $this->login->login($user, $pass);
-        $this->fail('Debía fallar');
+        $this->fail('It should have failed');
     } catch (BusinessRuleViolation $e) {
         expect($e->errorCode)->toBe('INVALID_CREDENTIALS')
             ->and($e->getMessage())->toBe('Usuario o contraseña incorrectos.');
     }
 })->with([['nadie', 'Admin-2026'], ['admin', 'otra-clave']]);
 
-it('crea archivistas normalizados y sin devolver la clave (CA-02.1, CA-02.2)', function () {
+it('creates normalized archivists without returning the password (CA-02.1, CA-02.2)', function () {
     $user = $this->create->create('Ana ', 'clave-segura', 'archivist');
     expect($user->username)->toBe('ana')
         ->and($user->passwordHash)->not->toContain('clave-segura');
 });
 
-it('rechaza nombres repetidos con USERNAME_TAKEN (CA-02.2)', function () {
+it('rejects repeated usernames with USERNAME_TAKEN (CA-02.2)', function () {
     $this->create->create('ana', 'clave-segura', 'archivist');
     try {
         $this->create->create(' ANA', 'otra-clave-1', 'archivist');
-        $this->fail('Debía fallar');
+        $this->fail('It should have failed');
     } catch (BusinessRuleViolation $e) {
         expect($e->errorCode)->toBe('USERNAME_TAKEN');
     }
 });
 
-it('rechaza pedir el rol admin (CA-02.3)', function () {
+it('rejects asking for the admin role (CA-02.3)', function () {
     $this->create->create('mallory', 'clave-segura', 'admin');
 })->throws(BusinessRuleViolation::class);
