@@ -35,7 +35,7 @@ El plan de mejoramiento exige el proyecto **totalmente terminado**: las 23 tarea
 6 reglas, los 5 requisitos no funcionales y 15 archivos de prueba o más. Al cerrar cada tarea se cambia su estado en esta
 tabla en el mismo commit que trae la evidencia.
 
-## Estado al 3 de diciembre de 2026
+## Estado al 6 de diciembre de 2026
 
 | Tareas | Estado | Evidencia |
 |---|---|---|
@@ -44,3 +44,13 @@ tabla en el mismo commit que trae la evidencia.
 | T-23 | **terminada** | `page/index.html` abre sin la API; adaptable a 375, 768 y 1280 px |
 | T-21 | **terminada** | `tool/seed.php` por la API: 3 vencidos y filas en el reporte; `tool/concurrency-test.php`: 201 y 409 en cada ronda |
 | T-22 | **terminada** | `app/`: recorrido de punta a punta descrito en `app/README.md` |
+
+## Evidencia de los requisitos no funcionales
+
+| RNF | Resultado medido | Cómo se reproduce |
+|---|---|---|
+| RNF-1 | 5 000 expedientes: búsqueda con mediana de 45,9 ms y percentil 95 de 91,6 ms (límite 300 ms), medido el 6 de diciembre de 2026 | `tool/load-test.php` (`tool/README.md`) |
+| RNF-2 | Dos préstamos simultáneos de la última unidad: 201 y 409 en cada ronda | `tool/concurrency-test.php` y `api/tests/Feature/Concurrency/LastUnitTest.php` |
+| RNF-3 | La clave no aparece en respuestas ni en logs | `api/tests/Feature/Http/AuthTest.php` |
+| RNF-4 | Todo error usa `{ code, message, details }` | `api/tests/Feature/Http/ErrorContractTest.php` |
+| RNF-5 | `docker compose --env-file .env up --build` levanta todo; la base arranca vacía | `infra/README.md` |
